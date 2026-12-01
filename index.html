@@ -47,14 +47,18 @@ running = false;
 wrap.remove();
 };
 const L = Array.of(
-{ n: '1: STEREO RUSH', s: 390, max: 580, l: 520, c: '#0fc' },
-{ n: '2: CYBER WAVE', s: 420, max: 630, l: 680, c: '#f0a' },
-{ n: '3: GRAVITY BALL', s: 430, max: 650, l: 740, c: '#b4f' },
-{ n: '4: UFO CHAOS', s: 440, max: 670, l: 800, c: '#0af' },
-{ n: '5: SPIDER CORE', s: 455, max: 700, l: 880, c: '#f30' },
-{ n: '6: ROBOT FACTORY', s: 460, max: 710, l: 920, c: '#5f0' },
-{ n: '7: HYPER MIX', s: 485, max: 750, l: 1050, c: '#f15' },
-{ n: '8: ENDLESS RUN', s: 410, max: 780, l: 999999, c: '#fe0', end: 1 }
+  { n: '1: STEREO RUSH', s: 390, max: 600, l: 780, c: '#0fc' },
+  { n: '2: CYBER WAVE', s: 420, max: 650, l: 960, c: '#f0a' },
+  { n: '3: GRAVITY BALL', s: 430, max: 670, l: 1050, c: '#b4f' },
+  { n: '4: UFO CHAOS', s: 440, max: 690, l: 1140, c: '#0af' },
+  { n: '5: SPIDER CORE', s: 455, max: 720, l: 1240, c: '#f30' },
+  { n: '6: ROBOT FACTORY', s: 460, max: 730, l: 1320, c: '#5f0' },
+  { n: '7: HYPER MIX', s: 485, max: 770, l: 1480, c: '#f15' },
+  { n: '8: PLASMA TUNNEL', s: 495, max: 790, l: 1580, c: '#0fc' },
+  { n: '9: NEON OVERDRIVE', s: 510, max: 810, l: 1680, c: '#f0a' },
+  { n: '10: GRAVITY STORM', s: 520, max: 830, l: 1780, c: '#b4f' },
+  { n: '11: OMEGA GAUNTLET', s: 535, max: 860, l: 1920, c: '#f15' },
+  { n: '12: ENDLESS RUN', s: 410, max: 820, l: 999999, c: '#fe0', end: 1 }
 );
 const COLS = Array.of(
 { id: 0, n: 'Theme', v: null, p: 0 },
@@ -97,7 +101,7 @@ const TRLS = Array.of(
 { id: 3, n: 'Rainbow', p: 45 }
 );
 let sv = {
-  c: 0, magCnt: 0, shdCnt: 0,
+  c: 0, magCnt: 0, shdCnt: 0, slwCnt: 0, telCnt: 0, shfCnt: 0,
 uc: Array.of(0),
 uf: Array.of(0),
 uv: Array.of(0),
