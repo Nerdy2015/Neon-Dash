@@ -677,7 +677,6 @@ const col = COLS.at(sv.sc).v || '#0fc';
           if (cnt < 5 && sv.c >= u.at(2)) { sv.c -= u.at(2); sv[u.at(1)] = cnt + 1; save(); sfx('coin'); }
         }, cnt >= 5 ? 'MAX OWNED' : u.at(2) + ' COINS — ' + u.at(4), u.at(5));
       });
-    }
 } else if (S.shopTab === 1) {
 FACES.forEach((fc, i) => {
 const own = sv.uf.includes(fc.id), eq = sv.sf === fc.id;
