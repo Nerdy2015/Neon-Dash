@@ -663,20 +663,21 @@ const lp = (now) => {
 btn(24 + i * 184, 54, 174, 30, tb, S.shopTab === i ? '#0fc' : '#456', () => { S.shopTab = i; });
 });
 const col = COLS.at(sv.sc).v || '#0fc';
-if (S.shopTab === 0) {
-const ups = Array.of(
-['COIN MAGNET', 'magCnt', 20, '#0fc', 'Auto-pulls coins (10s)', drawMagnetIcon],
-['ENERGY SHIELD', 'shdCnt', 30, '#0af', 'Blocks 1 fatal crash', drawShieldIcon],
-['SLOW-MO (6s)', 'slwCnt', 25, '#b4f', 'Tap SLOW in run', drawSlowIcon],
-['TELEPORTER', 'telCnt', 35, '#0fc', 'Tap WARP to skip hazard', drawTeleIcon],
-['MODE SHIFTER', 'shfCnt', 30, '#fe0', 'Tap SHIFT to swap vehicle', drawShiftIcon]
-);
-ups.forEach((u, i) => {
-const cnt = sv[u] || 0, bx = 30 + (i % 3) * 306, by = 102 + Math.floor(i / 3) * 96;
-btn(bx, by, 292, 78, u + ' (' + cnt + '/5)', u, () => {
-if (cnt < 5 && sv.c >= u) { sv.c -= u; sv[u] = cnt + 1; save(); sfx('coin'); }
-}, cnt >= 5 ? 'MAX OWNED' : u + ' COINS — ' + u, u);
-});
+    if (S.shopTab === 0) {
+      const ups = Array.of(
+        Array.of('COIN MAGNET', 'magCnt', 20, '#0fc', 'Auto-pulls coins (10s)', drawMagnetIcon),
+        Array.of('ENERGY SHIELD', 'shdCnt', 30, '#0af', 'Blocks 1 fatal crash', drawShieldIcon),
+        Array.of('SLOW-MO (6s)', 'slwCnt', 25, '#b4f', 'Tap SLOW in run', drawSlowIcon),
+        Array.of('TELEPORTER', 'telCnt', 35, '#0fc', 'Tap WARP to skip hazard', drawTeleIcon),
+        Array.of('MODE SHIFTER', 'shfCnt', 30, '#fe0', 'Tap SHIFT to swap vehicle', drawShiftIcon)
+      );
+      ups.forEach((u, i) => {
+        const cnt = sv[u.at(1)] || 0, bx = 30 + (i % 3) * 306, by = 102 + Math.floor(i / 3) * 96;
+        btn(bx, by, 292, 78, u.at(0) + ' (' + cnt + '/5)', u.at(3), () => {
+          if (cnt < 5 && sv.c >= u.at(2)) { sv.c -= u.at(2); sv[u.at(1)] = cnt + 1; save(); sfx('coin'); }
+        }, cnt >= 5 ? 'MAX OWNED' : u.at(2) + ' COINS — ' + u.at(4), u.at(5));
+      });
+    }
 } else if (S.shopTab === 1) {
 FACES.forEach((fc, i) => {
 const own = sv.uf.includes(fc.id), eq = sv.sf === fc.id;
