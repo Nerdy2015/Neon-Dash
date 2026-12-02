@@ -430,10 +430,17 @@ const activatePowerups = () => {
     if (sv.shdCnt > 0) { sv.shdCnt--; S.shd = 1; save(); }
   }
   S.racers.length = 0;
-  if (S.race && !L.at(S.li).end) {
-    const names = Array.of(['BLAZE', '#f15', 0.96], ['VIPER', '#5f0', 1.01], ['GHOST', '#0af', 1.04]);
+  if (S.race) {
+    const names = Array.of(
+      Array.of('BLAZE', '#f15', 0.97, 2),
+      Array.of('VIPER', '#5f0', 1.00, 4),
+      Array.of('GHOST', '#0af', 1.03, 7)
+    );
     names.forEach((r, idx) => {
-      S.racers.push({ n: r[0], c: r[1], mult: r[2], dist: 8 + idx * 6, y: cY + 60 + idx * 75, ph: idx * 2.1 });
+      S.racers.push({
+        n: r.at(0), c: r.at(1), mult: r.at(2), fid: r.at(3),
+        dist: 4 + idx * 5, y: gY - G, dy: 0, r: 0, gr: 1, m: 'cube', g: 1
+      });
     });
   }
 };
