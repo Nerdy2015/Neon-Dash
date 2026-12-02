@@ -729,24 +729,64 @@ if (S.slwT > 0) S.slwT -= rawDt;
 const prog = l.end ? Math.min(1, S.dist / 3500) : Math.min(1, S.dist / l.l);
 S.curSpd = (l.s + (l.max - l.s) * prog) * S.spdMult;
 const pc = Math.min(100, Math.floor((S.dist / l.l) * 100));
-let rank = 1;
-if (S.race && !l.end) {
-for (const rc of S.racers) {
-if (!S.go && !S.lc && !S.paused) {
-const waveBoost = 1 + Math.sin(now * 0.002 + rc.ph) * 0.08;
-rc.dist += S.curSpd * rc.mult * waveBoost * rawDt * 0.08;
-}
-if (rc.dist > S.dist) rank++;
-const rx = S.p.x + (rc.dist - S.dist) * 14;
-const ry = rc.y + Math.sin(now * 0.006 + rc.ph) * 28;
-if (rx > -40 && rx < W + 40) {
-x.save(); x.globalAlpha = 0.72; x.translate(rx + 14, ry);
-drawShape(x, 'wave', 26, rc.c, 0, 1);
-x.fillStyle = rc.c; x.font = 'bold 10px monospace'; x.fillText(rc.n, -16, -16);
-x.restore();
-}
-}
-}
+  let rank = 1;
+  if (S.race) {
+    for (const rc of S.racers) {
+      const rx = S.p.x + (rc.dist - S.dist) * 14;
+      if (!S.go && !S.lc && !S.paused) {
+        const waveBoost = 1 + Math.sin(now * 0.002 + rc.fid) * 0.04;
+        rc.dist += S.curSpd * rc.mult * waveBoost * dt * 0.08;
+        for (const e of S.E) {
+          if (e.t === 'p' && Math.abs(e.x - rx) < 18) { rc.m = e.m; rc.g = 1; }
+          if (e.t === 'g' && Math.abs(e.x - rx) < 14) { rc.g *= -1; rc.dy = 0; }
+        }
+        let hazardAhead = false, targetY = (cY + gY) / 2;
+        for (const e of S.E) {
+          if (e.x > rx - 10 && e.x < rx + 135) {
+            if (e.t === 's' || e.t === 'b') hazardAhead = true;
+          }
+          if (e.t === 'b' && e.x > rx - 20 && e.x < rx + 160 && e.y === cY) {
+            targetY = e.y + e.h + 75;
+          }
+        }
+        if (rc.m === 'cube' || rc.m === 'robot') {
+          if (hazardAhead && rc.gr) { rc.dy = (rc.m === 'robot' ? -720 : -800) * rc.g; rc.gr = 0; }
+          rc.dy += 4400 * rc.g * dt; rc.y += rc.dy * dt;
+          if (rc.g === 1 && rc.y + G >= gY) { rc.y = gY - G; rc.dy = 0; rc.gr = 1; rc.r = 0; }
+          else if (rc.g === -1 && rc.y <= cY) { rc.y = cY; rc.dy = 0; rc.gr = 1; rc.r = 0; }
+          else rc.r = rc.m === 'cube' ? rc.r + 540 * rc.g * dt : 0;
+        } else if (rc.m === 'ship' || rc.m === 'ufo' || rc.m === 'wave') {
+          const desired = hazardAhead ? targetY : (cY + gY) / 2 + Math.sin(now * 0.004 + rc.fid) * 45;
+          const diff = desired - (rc.y + 16);
+          rc.dy = Math.max(-360, Math.min(360, diff * 7));
+          rc.y = Math.max(cY, Math.min(gY - G, rc.y + rc.dy * dt));
+          rc.r = rc.m === 'wave' ? (rc.dy < 0 ? -32 : 32) : rc.dy * 0.06;
+        } else {
+          if (hazardAhead && rc.gr) { rc.g *= -1; rc.gr = 0; rc.dy = 120 * rc.g; }
+          rc.dy += 3600 * rc.g * dt; rc.y += rc.dy * dt;
+          rc.r = rc.m === 'ball' ? rc.r + 480 * rc.g * dt : 0;
+          if (rc.g === 1 && rc.y + G >= gY) { rc.y = gY - G; rc.dy = 0; rc.gr = 1; }
+          else if (rc.g === -1 && rc.y <= cY) { rc.y = cY; rc.dy = 0; rc.gr = 1; }
+        }
+        for (const e of S.E) {
+          if (e.t === 'b' && rc.m !== 'wave' && rc.g === 1 && rx + G > e.x && rx < e.x + e.w && rc.y + G - rc.dy * dt <= e.y + 24) {
+            rc.y = e.y - G; rc.dy = 0; rc.gr = 1; rc.r = 0;
+          }
+        }
+      }
+      if (rc.dist > S.dist) rank++;
+      if (rx > -40 && rx < W + 40) {
+        x.save(); x.globalAlpha = 0.78;
+        x.translate(rx + 16, rc.y + 16);
+        x.rotate((rc.r * Math.PI) / 180);
+        drawShape(x, rc.m, G, rc.c, rc.fid, 1);
+        x.restore();
+        x.fillStyle = rc.c; x.font = 'bold 10px monospace';
+        x.fillText(rc.n, rx + 2, rc.y - 6);
+      }
+    }
+  }
+
 if (!S.go && !S.lc) {
 S.dist += S.curSpd * dt * 0.08;
 const p = S.p;
@@ -894,7 +934,7 @@ x.fillStyle = '#222'; x.fillRect(W / 2 - 90, 14, 180, 12);
 x.fillStyle = S.prac ? '#5f0' : l.c; x.fillRect(W / 2 - 90, 14, 1.8 * pc, 12);
 }
 x.fillStyle = '#fff'; x.font = 'bold 12px monospace';
-const posTxt = S.race && !l.end ? ' | POS ' + rank + '/4' : '';
+  const posTxt = S.race ? ' | POS ' + rank + '/4' : '';
 x.fillText('LVL ' + l.n + ' | ' + (l.end ? Math.floor(S.dist) + 'm' : pc + '%') + posTxt + ' | COINS: ' + sv.c, 14, 25);
 if (!l.end) {
 btn(W - 245, 8, 88, 28, S.prac ? 'PRAC: ON' : 'PRACTICE', S.prac ? '#5f0' : '#456', () => { S.prac = !S.prac; S.cps.length = 0; });
