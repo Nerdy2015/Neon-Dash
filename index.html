@@ -444,6 +444,7 @@ const activatePowerups = () => {
     });
   }
 };
+ 
   if (!S.prac) {
     if (sv.magCnt > 0) { sv.magCnt--; S.mag = 10; save(); }
     if (sv.shdCnt > 0) { sv.shdCnt--; S.shd = 1; save(); }
@@ -818,7 +819,8 @@ const pc = Math.min(100, Math.floor((S.dist / l.l) * 100));
       }
     }
   }
-if (!S.go && !S.lc) {
+
+  if (!S.go && !S.lc) {
 S.dist += S.curSpd * dt * 0.08;
 const p = S.p;
 if (l.end && S.dist > sv.best) { sv.best = S.dist; save(); }
@@ -976,7 +978,8 @@ if ((q.l -= dt) <= 0) S.P.splice(i, 1);
       x.fillStyle = '#fff'; x.fillRect(barX + pp * (barW - 6), 11, 6, 18);
     }
   }
-x.fillStyle = '#fff'; x.font = 'bold 12px monospace';
+
+  x.fillStyle = '#fff'; x.font = 'bold 12px monospace';
   const posTxt = S.race ? ' | POS ' + rank + '/4' : '';
 x.fillText('LVL ' + l.n + ' | ' + (l.end ? Math.floor(S.dist) + 'm' : pc + '%') + posTxt + ' | COINS: ' + sv.c, 14, 25);
 if (!l.end) {
