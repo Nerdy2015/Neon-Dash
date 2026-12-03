@@ -432,6 +432,25 @@ const activatePowerups = () => {
   S.racers.length = 0;
   if (S.race) {
     const names = Array.of(
+      Array.of('BLAZE', '#f15', 0.98, 2, 0.91),
+      Array.of('VIPER', '#5f0', 1.00, 4, 0.88),
+      Array.of('GHOST', '#0af', 1.02, 7, 0.93)
+    );
+    names.forEach((r, idx) => {
+      S.racers.push({
+        n: r.at(0), c: r.at(1), mult: r.at(2), fid: r.at(3), skill: r.at(4),
+        dist: 2 + idx * 3, y: gY - G, dy: 0, r: 0, gr: 1, m: 'cube', g: 1, deadT: 0
+      });
+    });
+  }
+};
+  if (!S.prac) {
+    if (sv.magCnt > 0) { sv.magCnt--; S.mag = 10; save(); }
+    if (sv.shdCnt > 0) { sv.shdCnt--; S.shd = 1; save(); }
+  }
+  S.racers.length = 0;
+  if (S.race) {
+    const names = Array.of(
       Array.of('BLAZE', '#f15', 0.97, 2),
       Array.of('VIPER', '#5f0', 1.00, 4),
       Array.of('GHOST', '#0af', 1.03, 7)
@@ -508,8 +527,7 @@ const drawShiftIcon = (ctx) => {
   ctx.strokeRect(-8, -8, 10, 10); ctx.beginPath(); ctx.arc(4, 4, 6, 0, 7); ctx.stroke();
 };
 const startAd = () => {
-  S.adId = Math.floor(Math.random() * 4);
-  S.adT = 8.0;
+  S.adT = 45.0;
 };
 const lp = (now) => {
   requestAnimationFrame(lp);
@@ -537,15 +555,17 @@ const lp = (now) => {
 
   if (S.adT > 0) {
     S.adT = Math.max(0, S.adT - rawDt);
-    const adProg = 1 - S.adT / 8.0;
+    const elapsed = 45.0 - S.adT;
+    const adProg = elapsed / 45.0;
+    const scene = Math.min(3, Math.floor(elapsed / 11.25));
     x.fillStyle = '#0b0e1a'; x.fillRect(0, cY, W, gY - cY);
     x.strokeStyle = '#fe0'; x.lineWidth = 2; x.strokeRect(110, cY + 14, W - 220, gY - cY - 28);
-    x.fillStyle = '#fe0'; x.fillRect(110, cY + 14, 110, 22);
-    x.fillStyle = '#0a0b12'; x.font = 'bold 11px monospace'; x.fillText('SPONSORED AD', 120, cY + 29);
+    x.fillStyle = '#fe0'; x.fillRect(110, cY + 14, 118, 22);
+    x.fillStyle = '#0a0b12'; x.font = 'bold 11px monospace'; x.fillText('SPONSORED VIDEO', 118, cY + 29);
     x.fillStyle = '#89a'; x.font = '11px monospace'; x.textAlign = 'right';
-    x.fillText('AD ' + (S.adId + 1) + ' OF 4 • REWARD: +10 COINS', W - 122, cY + 29);
+    x.fillText('SCENE ' + (scene + 1) + '/4 • REWARD: +10 COINS', W - 122, cY + 29);
     x.textAlign = 'center';
-    if (S.adId === 0) {
+    if (scene === 0) {
       x.fillStyle = '#0fc'; x.font = 'bold 24px monospace';
       x.fillText('NEON DASH: HYPER DRIVE', W / 2, cY + 66);
       x.fillStyle = '#fff'; x.font = '13px monospace';
@@ -556,18 +576,19 @@ const lp = (now) => {
       }
       x.save(); x.translate(W / 2 - 90, cY + 145 + Math.sin(now * 0.008) * 22);
       drawShape(x, 'ship', 34, '#0fc', 0, 1); x.restore();
-    } else if (S.adId === 1) {
+    } else if (scene === 1) {
       x.fillStyle = '#f0a'; x.font = 'bold 24px monospace';
-      x.fillText('NEW! SPACE WAVES RACE MODE', W / 2, cY + 66);
+      x.fillText('LIVE CUBE & PORTAL RACE MODE!', W / 2, cY + 66);
       x.fillStyle = '#fff'; x.font = '13px monospace';
-      x.fillText('OUTRUN BLAZE, VIPER & GHOST FOR +30 VICTORY COINS!', W / 2, cY + 92);
-      const cols = Array.of('#0fc', '#f15', '#5f0', '#0af');
-      cols.forEach((rc, idx) => {
-        const rx = 250 + idx * 95 + Math.sin(now * 0.005 + idx) * 35;
-        const ry = cY + 125 + idx * 24;
-        x.save(); x.translate(rx, ry); drawShape(x, 'wave', 26, rc, 0, 1); x.restore();
+      x.fillText('OUTRUN BLAZE, VIPER & GHOST — CRASHES SEND RIVALS BACK TO 0%!', W / 2, cY + 92);
+      const rCols = Array.of('#0fc', '#f15', '#5f0', '#0af');
+      rCols.forEach((rc, idx) => {
+        const rx = 250 + idx * 105 + Math.sin(now * 0.004 + idx) * 24;
+        const jumpY = Math.max(0, Math.sin(now * 0.007 + idx * 1.7)) * 34;
+        x.save(); x.translate(rx, gY - 46 - jumpY);
+        drawFace(x, 28, rc, idx * 2); x.restore();
       });
-    } else if (S.adId === 2) {
+    } else if (scene === 2) {
       x.fillStyle = '#fe0'; x.font = 'bold 24px monospace';
       x.fillText('CYBER GARAGE: 32+ CUSTOM UNLOCKS', W / 2, cY + 66);
       x.fillStyle = '#fff'; x.font = '13px monospace';
@@ -589,7 +610,7 @@ const lp = (now) => {
     x.fillStyle = '#222'; x.fillRect(140, gY - 56, W - 280, 10);
     x.fillStyle = '#fe0'; x.fillRect(140, gY - 56, (W - 280) * adProg, 10);
     x.fillStyle = '#fe0'; x.font = 'bold 13px monospace';
-    x.fillText('PLAYING PROMO... +10 COINS IN ' + Math.ceil(S.adT) + 's', W / 2, gY - 26);
+    x.fillText('WATCHING VIDEO AD... +10 COINS IN ' + Math.ceil(S.adT) + 's', W / 2, gY - 26);
     x.textAlign = 'left';
     if (S.adT <= 0) { sv.c += 10; save(); sfx('coin'); }
     x.restore(); return;
@@ -732,9 +753,16 @@ const pc = Math.min(100, Math.floor((S.dist / l.l) * 100));
   let rank = 1;
   if (S.race) {
     for (const rc of S.racers) {
+      if (rc.deadT > 0) {
+        rc.deadT -= dt;
+        if (rc.deadT <= 0) {
+          rc.dist = 0; rc.y = gY - G; rc.dy = 0; rc.r = 0; rc.gr = 1; rc.m = 'cube'; rc.g = 1;
+        }
+        continue;
+      }
       const rx = S.p.x + (rc.dist - S.dist) * 14;
       if (!S.go && !S.lc && !S.paused) {
-        const waveBoost = 1 + Math.sin(now * 0.002 + rc.fid) * 0.04;
+        const waveBoost = 1 + Math.sin(now * 0.002 + rc.fid) * 0.03;
         rc.dist += S.curSpd * rc.mult * waveBoost * dt * 0.08;
         for (const e of S.E) {
           if (e.t === 'p' && Math.abs(e.x - rx) < 18) { rc.m = e.m; rc.g = 1; }
@@ -742,8 +770,8 @@ const pc = Math.min(100, Math.floor((S.dist / l.l) * 100));
         }
         let hazardAhead = false, targetY = (cY + gY) / 2;
         for (const e of S.E) {
-          if (e.x > rx - 10 && e.x < rx + 135) {
-            if (e.t === 's' || e.t === 'b') hazardAhead = true;
+          if (e.x > rx - 6 && e.x < rx + 125 && (e.t === 's' || e.t === 'b')) {
+            if (Math.sin(rc.dist * 0.35 + rc.fid) < rc.skill) hazardAhead = true;
           }
           if (e.t === 'b' && e.x > rx - 20 && e.x < rx + 160 && e.y === cY) {
             targetY = e.y + e.h + 75;
@@ -771,12 +799,16 @@ const pc = Math.min(100, Math.floor((S.dist / l.l) * 100));
         for (const e of S.E) {
           if (e.t === 'b' && rc.m !== 'wave' && rc.g === 1 && rx + G > e.x && rx < e.x + e.w && rc.y + G - rc.dy * dt <= e.y + 24) {
             rc.y = e.y - G; rc.dy = 0; rc.gr = 1; rc.r = 0;
+          } else if ((e.t === 's' || e.t === 'b') && rx + 9 < e.x + e.w - 9 && rx + G - 9 > e.x + 9 && rc.y + 9 < e.y + e.h - 9 && rc.y + G - 9 > e.y + 9) {
+            rc.deadT = 0.7;
+            if (rx > -40 && rx < W + 40) bm(rx + 16, rc.y + 16, rc.c, 14);
+            break;
           }
         }
       }
       if (rc.dist > S.dist) rank++;
       if (rx > -40 && rx < W + 40) {
-        x.save(); x.globalAlpha = 0.78;
+        x.save(); x.globalAlpha = 0.8;
         x.translate(rx + 16, rc.y + 16);
         x.rotate((rc.r * Math.PI) / 180);
         drawShape(x, rc.m, G, rc.c, rc.fid, 1);
@@ -786,7 +818,6 @@ const pc = Math.min(100, Math.floor((S.dist / l.l) * 100));
       }
     }
   }
-
 if (!S.go && !S.lc) {
 S.dist += S.curSpd * dt * 0.08;
 const p = S.p;
@@ -929,10 +960,22 @@ const q = S.P.at(i); q.x += q.vx * dt; q.y += q.vy * dt;
 x.fillStyle = q.c; x.fillRect(q.x, q.y, 4, 4);
 if ((q.l -= dt) <= 0) S.P.splice(i, 1);
 }
-if (!l.end) {
-x.fillStyle = '#222'; x.fillRect(W / 2 - 90, 14, 180, 12);
-x.fillStyle = S.prac ? '#5f0' : l.c; x.fillRect(W / 2 - 90, 14, 1.8 * pc, 12);
-}
+  if (!l.end || S.race) {
+    const barX = W / 2 - 90, barW = 180;
+    x.fillStyle = '#222'; x.fillRect(barX, 14, barW, 12);
+    if (!l.end) {
+      x.fillStyle = S.prac ? '#5f0' : l.c; x.fillRect(barX, 14, 1.8 * pc, 12);
+    }
+    if (S.race) {
+      const span = l.end ? Math.max(400, S.dist + 120) : l.l;
+      for (const rc of S.racers) {
+        const rp = Math.max(0, Math.min(1, rc.dist / span));
+        x.fillStyle = rc.c; x.fillRect(barX + rp * (barW - 6), 12, 6, 16);
+      }
+      const pp = Math.max(0, Math.min(1, S.dist / span));
+      x.fillStyle = '#fff'; x.fillRect(barX + pp * (barW - 6), 11, 6, 18);
+    }
+  }
 x.fillStyle = '#fff'; x.font = 'bold 12px monospace';
   const posTxt = S.race ? ' | POS ' + rank + '/4' : '';
 x.fillText('LVL ' + l.n + ' | ' + (l.end ? Math.floor(S.dist) + 'm' : pc + '%') + posTxt + ' | COINS: ' + sv.c, 14, 25);
