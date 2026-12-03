@@ -744,7 +744,8 @@ const pc = Math.min(100, Math.floor((S.dist / l.l) * 100));
       const rx = S.p.x + (rc.dist - S.dist) * 14;
       if (!S.go && !S.lc && !S.paused) {
         const waveBoost = 1 + Math.sin(now * 0.002 + rc.fid) * 0.03;
-        rc.dist += S.curSpd * rc.mult * waveBoost * dt * 0.08;
+const rSpd = S.go ? l.s * 1.15 : S.curSpd;
+rc.dist += rSpd * rc.mult * waveBoost * dt * 0.08;
         for (const e of S.E) {
           if (e.t === 'p' && Math.abs(e.x - rx) < 18) { rc.m = e.m; rc.g = 1; }
           if (e.t === 'g' && Math.abs(e.x - rx) < 14) { rc.g *= -1; rc.dy = 0; }
@@ -967,7 +968,7 @@ btn(W - 245, 8, 88, 28, S.prac ? 'PRAC: ON' : 'PRACTICE', S.prac ? '#5f0' : '#45
 }
 btn(W - 148, 8, 86, 28, 'MENU', l.c, () => { S.paused = 0; S.scr = 'menu'; });
 btn(W - 54, 8, 40, 28, S.paused ? '>' : 'II', '#fe0', () => { S.paused = !S.paused; S.sp = 0; });
-if (!S.go && !S.lc && !S.paused) {
+if (!S.lc && !S.paused) {
 if ((sv.slwCnt || 0) > 0) btn(14, gY + 6, 118, 30, 'SLOW (' + sv.slwCnt + ')', '#b4f', useSlow);
 if ((sv.telCnt || 0) > 0) btn(142, gY + 6, 118, 30, 'WARP (' + sv.telCnt + ')', '#0fc', useTeleport);
 if ((sv.shfCnt || 0) > 0) btn(270, gY + 6, 126, 30, 'SHIFT (' + sv.shfCnt + ')', '#fe0', useShift);
