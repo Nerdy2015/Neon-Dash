@@ -444,26 +444,6 @@ const activatePowerups = () => {
     });
   }
 };
- 
-  if (!S.prac) {
-    if (sv.magCnt > 0) { sv.magCnt--; S.mag = 10; save(); }
-    if (sv.shdCnt > 0) { sv.shdCnt--; S.shd = 1; save(); }
-  }
-  S.racers.length = 0;
-  if (S.race) {
-    const names = Array.of(
-      Array.of('BLAZE', '#f15', 0.97, 2),
-      Array.of('VIPER', '#5f0', 1.00, 4),
-      Array.of('GHOST', '#0af', 1.03, 7)
-    );
-    names.forEach((r, idx) => {
-      S.racers.push({
-        n: r.at(0), c: r.at(1), mult: r.at(2), fid: r.at(3),
-        dist: 4 + idx * 5, y: gY - G, dy: 0, r: 0, gr: 1, m: 'cube', g: 1
-      });
-    });
-  }
-};
 const useSlow = () => {
   if ((sv.slwCnt || 0) > 0 && S.slwT <= 0 && !S.go && !S.lc) {
     sv.slwCnt--; S.slwT = 6; save(); sfx('portal'); bm(S.p.x + 16, S.p.y + 16, '#b4f', 12);
