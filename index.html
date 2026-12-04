@@ -5,8 +5,7 @@
 <title>NEON DASH</title>
 </head>
 <body style="margin:0;background:#0a0b12">
-<script>
-(() => {
+<script>(() => {
 const old = document.getElementById('gd_ios_overlay');
 if (old) old.remove();
 const wrap = document.createElement('div');
@@ -148,7 +147,7 @@ o.start(n); o.stop(n + 0.25);
 } catch (e) {}
 };
 const S = {
-scr: 'menu', paused: 0, adT: 0, helpPg: 0, shd: 0, slwT: 0, menuPg: 0, race: 0, racers: new Array(),
+scr: 'menu', paused: 0, adT: 0, helpPg: 0, shd: 0, slwT: 0, menuPg: 0, race: 0, finCount: 0, racers: new Array(),
 shopTab: 0, li: 0, dist: 0, att: 1, tm: 0.7, st: 0, go: 0, lc: 0,
 prac: 0, cps: new Array(), cpT: 0, m: 'cube', g: 1, spdMult: 1, sp: 0, buf: 0, rob: 0,
 rc: 0, curSpd: 390, shk: 0, mag: 0,
@@ -171,16 +170,19 @@ S.P.push({ x: X, y: Y, vx: (Math.random() - 0.5) * 480, vy: (Math.random() - 0.5
 };
 const spawnRacers = () => {
 S.racers.length = 0;
+S.finCount = 0;
 if (S.race) {
 const names = Array.of(
-Array.of('BLAZE', '#f15', 0.98, 2, 0.91),
-Array.of('VIPER', '#5f0', 1.00, 4, 0.88),
-Array.of('GHOST', '#0af', 1.02, 7, 0.93)
+Array.of('BLAZE', '#f15', 2),
+Array.of('VIPER', '#5f0', 4),
+Array.of('GHOST', '#0af', 7)
 );
 names.forEach((r, idx) => {
 S.racers.push({
-n: r.at(0), c: r.at(1), mult: r.at(2), fid: r.at(3), skill: r.at(4),
-dist: 2 + idx * 3, y: gY - G, dy: 0, r: 0, gr: 1, m: 'cube', g: 1, deadT: 0
+n: r.at(0), c: r.at(1), fid: r.at(2),
+mult: 0.96 + Math.random() * 0.09,
+skill: 0.72 + Math.random() * 0.22,
+dist: 1 + idx * 2, y: gY - G, dy: 0, r: 0, gr: 1, m: 'cube', g: 1, deadT: 0, finOrder: 0
 });
 });
 }
@@ -296,7 +298,7 @@ window.addEventListener('mouseup', () => {
 S.sp = 0;
 S.rob = 0;
 });
- const drawFace = (ctx, sz, col, fid) => {
+const drawFace = (ctx, sz, col, fid) => {
 const h = sz / 2, s = sz / 32;
 ctx.fillStyle = col; ctx.fillRect(-h, -h, sz, sz);
 ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.strokeRect(-h, -h, sz, sz);
@@ -733,14 +735,19 @@ if (rc.deadT > 0) {
 rc.deadT -= dt;
 if (rc.deadT <= 0) {
 rc.dist = 0; rc.y = gY - G; rc.dy = 0; rc.r = 0; rc.gr = 1; rc.m = 'cube'; rc.g = 1;
+rc.mult = 0.96 + Math.random() * 0.09;
+rc.skill = 0.72 + Math.random() * 0.22;
 }
 } else {
 const rx = S.p.x + (rc.dist - S.dist) * 14;
 if (!S.paused && !S.lc) {
-const waveBoost = 1 + Math.sin(now * 0.002 + rc.fid) * 0.03;
+const waveBoost = 1 + Math.sin(now * 0.002 + rc.fid * 1.9) * 0.05;
 const baseSpd = S.go ? (l.s + l.max) * 0.5 : S.curSpd;
 rc.dist += baseSpd * rc.mult * waveBoost * dt * 0.08;
-if (!l.end && rc.dist > l.l) rc.dist = l.l;
+if (!l.end && rc.dist >= l.l) {
+rc.dist = l.l;
+if (!rc.finOrder) { S.finCount++; rc.finOrder = S.finCount; }
+}
 if (!S.go && rx > -40 && rx < W + 40) {
 for (const e of S.E) {
 if (e.t === 'p' && Math.abs(e.x - rx) < 18) { rc.m = e.m; rc.g = 1; }
@@ -749,7 +756,8 @@ if (e.t === 'g' && Math.abs(e.x - rx) < 14) { rc.g *= -1; rc.dy = 0; }
 let hazardAhead = false, targetY = (cY + gY) / 2;
 for (const e of S.E) {
 if (e.x > rx - 6 && e.x < rx + 125 && (e.t === 's' || e.t === 'b')) {
-if (Math.sin(rc.dist * 0.35 + rc.fid) < rc.skill) hazardAhead = true;
+const roll = Math.abs(Math.sin(e.x * 0.13 + rc.fid * 3.7 + rc.dist * 0.07));
+if (roll < rc.skill) hazardAhead = true;
 }
 if (e.t === 'b' && e.x > rx - 20 && e.x < rx + 160 && e.y === cY) {
 targetY = e.y + e.h + 75;
@@ -783,7 +791,7 @@ bm(rx + 16, rc.y + 16, rc.c, 14);
 break;
 }
 }
-} else if (!S.go && !S.paused && !S.lc && Math.random() < (1 - rc.skill) * 0.04 * dt) {
+} else if (!S.go && !S.paused && !S.lc && Math.random() < (1 - rc.skill) * 0.12 * dt) {
 rc.deadT = 0.7;
 }
 }
@@ -797,7 +805,7 @@ x.fillStyle = rc.c; x.font = 'bold 10px monospace';
 x.fillText(rc.n, rx + 2, rc.y - 6);
 }
 }
-if (rc.dist > S.dist) rank++;
+if (rc.finOrder > 0 || rc.dist > S.dist) rank++;
 }
 }
 if (!S.go && !S.lc) {
