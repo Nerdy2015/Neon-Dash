@@ -5,7 +5,7 @@
 <title>NEON DASH</title>
 </head>
 <body style="margin:0;background:#0a0b12">
-<script>(() => {
+<script>(() => {(() => {
 const old = document.getElementById('gd_ios_overlay');
 if (old) old.remove();
 const wrap = document.createElement('div');
@@ -731,6 +731,10 @@ const pc = Math.min(100, Math.floor((S.dist / l.l) * 100));
 let rank = 1;
 if (S.race) {
 for (const rc of S.racers) {
+if (rc.finOrder > 0) {
+rank++;
+continue;
+}
 if (rc.deadT > 0) {
 rc.deadT -= dt;
 if (rc.deadT <= 0) {
@@ -746,7 +750,10 @@ const baseSpd = S.go ? (l.s + l.max) * 0.5 : S.curSpd;
 rc.dist += baseSpd * rc.mult * waveBoost * dt * 0.08;
 if (!l.end && rc.dist >= l.l) {
 rc.dist = l.l;
-if (!rc.finOrder) { S.finCount++; rc.finOrder = S.finCount; }
+S.finCount++;
+rc.finOrder = S.finCount;
+rank++;
+continue;
 }
 if (!S.go && rx > -40 && rx < W + 40) {
 for (const e of S.E) {
@@ -805,7 +812,7 @@ x.fillStyle = rc.c; x.font = 'bold 10px monospace';
 x.fillText(rc.n, rx + 2, rc.y - 6);
 }
 }
-if (rc.finOrder > 0 || rc.dist > S.dist) rank++;
+if (rc.dist > S.dist) rank++;
 }
 }
 if (!S.go && !S.lc) {
