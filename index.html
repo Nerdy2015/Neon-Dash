@@ -103,22 +103,95 @@ const TRLS = Array.of(
 { id: 6, n: 'Gold Wyrm Scales', p: 110 }
 );
 const GOALS = Array.of(
-{ id: 0, n: 'FIRST STEPS', d: 'Reach 50% on Level 1: Stereo Rush', r: 25, ok: (s) => (s.lp[0] || 0) >= 50 },
-{ id: 1, n: 'STAGE CONQUEROR', d: 'Complete 100% of Level 1: Stereo Rush', r: 50, ok: (s) => (s.lp[0] || 0) >= 100 },
-{ id: 2, n: 'WAVE RIDER', d: 'Reach 100% on Level 2: Cyber Wave', r: 65, ok: (s) => (s.lp[1] || 0) >= 100 },
-{ id: 3, n: 'ENDLESS RUNNER', d: 'Survive 300m in Endless Run', r: 40, ok: (s) => (s.best || 0) >= 300 },
-{ id: 4, n: 'MARATHON LEGEND', d: 'Survive 800m in Endless Run', r: 90, ok: (s) => (s.best || 0) >= 800 },
-{ id: 5, n: 'RACE CHAMPION', d: 'Win 1st Place in Race Mode', r: 60, ok: (s) => (s.wins || 0) >= 1 },
-{ id: 6, n: 'TRIPLE CROWN', d: 'Win 3 Races in Race Mode', r: 120, ok: (s) => (s.wins || 0) >= 3 },
-{ id: 7, n: 'FASHION ICON', d: 'Unlock 5 Faces or Vehicles in Shop', r: 75, ok: (s) => (s.uf.length + s.uv.length) >= 7 }
+{
+id: 'lvl', n: 'STAGE CONQUEROR',
+val: (s) => { let c = 0; for (let i = 0; i < 11; i++) if ((Reflect.get(s.lp, i) || 0) >= 100) c++; return c; },
+st: Array.of(
+{ t: 1, r: 40, d: 'Complete 100% of any 1 Level' },
+{ t: 3, r: 80, d: 'Complete 100% of any 3 Levels' },
+{ t: 6, r: 140, d: 'Complete 100% of any 6 Levels' },
+{ t: 9, r: 220, d: 'Complete 100% of any 9 Levels' },
+{ t: 11, r: 350, d: 'Complete all 11 Campaign Levels' }
+)
+},
+{
+id: 'end', n: 'ENDLESS MARATHON',
+val: (s) => Math.floor(s.best || 0),
+st: Array.of(
+{ t: 250, r: 35, d: 'Survive 250m in Endless Run' },
+{ t: 600, r: 75, d: 'Survive 600m in Endless Run' },
+{ t: 1200, r: 140, d: 'Survive 1,200m in Endless Run' },
+{ t: 2500, r: 240, d: 'Survive 2,500m in Endless Run' },
+{ t: 5000, r: 450, d: 'Survive 5,000m in Endless Run' }
+)
+},
+{
+id: 'win', n: 'RACE CHAMPION',
+val: (s) => s.wins || 0,
+st: Array.of(
+{ t: 1, r: 50, d: 'Win 1st Place in Race Mode' },
+{ t: 3, r: 100, d: 'Win 3 Races in Race Mode' },
+{ t: 7, r: 180, d: 'Win 7 Races in Race Mode' },
+{ t: 15, r: 320, d: 'Win 15 Races in Race Mode' }
+)
+},
+{
+id: 'coin', n: 'COIN TYCOON',
+val: (s) => s.totC || s.c || 0,
+st: Array.of(
+{ t: 50, r: 25, d: 'Collect 50 Lifetime Coins' },
+{ t: 200, r: 65, d: 'Collect 200 Lifetime Coins' },
+{ t: 500, r: 130, d: 'Collect 500 Lifetime Coins' },
+{ t: 1200, r: 260, d: 'Collect 1,200 Lifetime Coins' }
+)
+},
+{
+id: 'face', n: 'CYBER COLLECTOR',
+val: (s) => s.uf.length,
+st: Array.of(
+{ t: 3, r: 30, d: 'Unlock 3 Faces or Lore Skins' },
+{ t: 7, r: 75, d: 'Unlock 7 Faces or Lore Skins' },
+{ t: 12, r: 150, d: 'Unlock 12 Faces or Lore Skins' },
+{ t: 16, r: 300, d: 'Unlock all 16 Faces & Lore Skins' }
+)
+},
+{
+id: 'veh', n: 'FLEET COMMANDER',
+val: (s) => s.uv.length,
+st: Array.of(
+{ t: 2, r: 35, d: 'Unlock 2 Vehicle Skins' },
+{ t: 4, r: 80, d: 'Unlock 4 Vehicle Skins' },
+{ t: 6, r: 150, d: 'Unlock 6 Vehicle Skins' },
+{ t: 8, r: 280, d: 'Unlock all 8 Vehicle Skins' }
+)
+},
+{
+id: 'trl', n: 'TRAIL MASTER',
+val: (s) => s.ut.length,
+st: Array.of(
+{ t: 2, r: 30, d: 'Unlock 2 Scales or Trails' },
+{ t: 4, r: 75, d: 'Unlock 4 Scales or Trails' },
+{ t: 7, r: 180, d: 'Unlock all 7 Scales & Trails' }
+)
+},
+{
+id: 'pu', n: 'GADGET SPECIALIST',
+val: (s) => s.puUsed || 0,
+st: Array.of(
+{ t: 3, r: 30, d: 'Activate 3 Shop Power-Ups' },
+{ t: 10, r: 70, d: 'Activate 10 Shop Power-Ups' },
+{ t: 25, r: 150, d: 'Activate 25 Shop Power-Ups' },
+{ t: 50, r: 300, d: 'Activate 50 Shop Power-Ups' }
+)
+}
 );
 let sv = {
-c: 0, magCnt: 0, shdCnt: 0, slwCnt: 0, telCnt: 0, shfCnt: 0,
+c: 0, totC: 0, puUsed: 0, magCnt: 0, shdCnt: 0, slwCnt: 0, telCnt: 0, shfCnt: 0,
 uc: Array.of(0),
 uf: Array.of(0),
 uv: Array.of(0),
 ut: Array.of(0),
-goals: Array.of(),
+gLvl: {},
 wins: 0,
 sc: 0,
 sf: 0,
@@ -131,7 +204,8 @@ mute: 0
 try {
 const r = window.localStorage.getItem('gd_mini_sv_v9');
 if (r) sv = Object.assign(sv, JSON.parse(r));
-if (!sv.goals) sv.goals = Array.of();
+if (!sv.gLvl) sv.gLvl = {};
+if (!sv.totC) sv.totC = sv.c;
 } catch (e) {}
 const save = () => {
 try { window.localStorage.setItem('gd_mini_sv_v9', JSON.stringify(sv)); } catch (e) {}
@@ -210,18 +284,18 @@ dist: 1 + idx * 2, y: gY - G, dy: 0, r: 0, gr: 1, m: 'cube', g: 1, deadT: 0, fin
 };
 const activatePowerups = () => {
 if (!S.prac) {
-if (sv.magCnt > 0) { sv.magCnt--; S.mag = 10; save(); }
-if (sv.shdCnt > 0) { sv.shdCnt--; S.shd = 1; save(); }
+if (sv.magCnt > 0) { sv.magCnt--; S.mag = 10; sv.puUsed = (sv.puUsed || 0) + 1; save(); }
+if (sv.shdCnt > 0) { sv.shdCnt--; S.shd = 1; sv.puUsed = (sv.puUsed || 0) + 1; save(); }
 }
 };
 const useSlow = () => {
 if ((sv.slwCnt || 0) > 0 && S.slwT <= 0 && !S.go && !S.lc) {
-sv.slwCnt--; S.slwT = 6; save(); sfx('portal'); bm(S.p.x + 16, S.p.y + 16, '#b4f', 12);
+sv.slwCnt--; S.slwT = 6; sv.puUsed = (sv.puUsed || 0) + 1; save(); sfx('portal'); bm(S.p.x + 16, S.p.y + 16, '#b4f', 12);
 }
 };
 const useTeleport = () => {
 if ((sv.telCnt || 0) > 0 && !S.go && !S.lc) {
-sv.telCnt--; save();
+sv.telCnt--; sv.puUsed = (sv.puUsed || 0) + 1; save();
 const ox = S.p.x, oy = S.p.y + 16;
 S.dist += 22;
 S.E = S.E.filter(e => e.x > S.p.x + 280 || e.x + e.w < S.p.x - 20);
@@ -233,7 +307,7 @@ S.shk = 6; sfx('portal'); bm(S.p.x + 16, S.p.y + 16, '#0fc', 18);
 };
 const useShift = () => {
 if ((sv.shfCnt || 0) > 0 && !S.go && !S.lc) {
-sv.shfCnt--; save();
+sv.shfCnt--; sv.puUsed = (sv.puUsed || 0) + 1; save();
 const order = Array.of('cube', 'ship', 'ufo', 'wave', 'ball', 'spider', 'robot');
 S.m = order.at((order.indexOf(S.m) + 1) % order.length);
 S.g = 1; S.p.dy = 0; sfx('portal'); bm(S.p.x + 16, S.p.y + 16, '#fe0', 14);
@@ -652,27 +726,38 @@ x.fillStyle = '#fe0'; x.fillRect(140, gY - 56, (W - 280) * adProg, 10);
 x.fillStyle = '#fe0'; x.font = 'bold 13px monospace';
 x.fillText('WATCHING VIDEO AD... +10 COINS IN ' + Math.ceil(S.adT) + 's', W / 2, gY - 26);
 x.textAlign = 'left';
-if (S.adT <= 0) { sv.c += 10; save(); sfx('coin'); }
+if (S.adT <= 0) { sv.c += 10; sv.totC = (sv.totC || 0) + 10; save(); sfx('coin'); }
 x.restore(); return;
 }
 if (S.scr === 'goals') {
 x.fillStyle = '#fff'; x.font = 'bold 14px monospace';
-x.fillText('GOALS & ACHIEVEMENTS (' + sv.goals.length + '/' + GOALS.length + ') | COINS: ' + sv.c, 16, 27);
+x.fillText('PROGRESSIVE GOALS (PAGE ' + (S.goalPg + 1) + '/2) | COINS: ' + sv.c, 16, 27);
 btn(W - 250, 8, 130, 28, S.goalPg === 0 ? 'NEXT 4 GOALS >' : '< PREV 4 GOALS', '#0af', () => { S.goalPg = S.goalPg === 0 ? 1 : 0; });
 btn(W - 110, 8, 94, 28, 'BACK', '#f15', () => { S.scr = 'menu'; });
 const sliceGoals = GOALS.slice(S.goalPg * 4, S.goalPg * 4 + 4);
 sliceGoals.forEach((gl, i) => {
-const claimed = sv.goals.includes(gl.id), ready = gl.ok(sv);
+const stgIdx = Reflect.get(sv.gLvl, gl.id) || 0;
+const maxed = stgIdx >= gl.st.length;
+const curStg = maxed ? gl.st.at(-1) : gl.st.at(stgIdx);
+const curVal = gl.val(sv);
+const ready = !maxed && curVal >= curStg.t;
 const by = cY + 12 + i * 64;
 x.fillStyle = '#15192b'; x.fillRect(24, by, W - 48, 54);
-x.strokeStyle = claimed ? '#5f0' : ready ? '#fe0' : '#345'; x.lineWidth = 2; x.strokeRect(24, by, W - 48, 54);
-x.fillStyle = claimed ? '#5f0' : ready ? '#fe0' : '#fff'; x.font = 'bold 14px monospace';
-x.fillText(gl.n + ' (+' + gl.r + ' COINS)', 40, by + 22);
+x.strokeStyle = maxed ? '#5f0' : ready ? '#fe0' : '#345'; x.lineWidth = 2; x.strokeRect(24, by, W - 48, 54);
+x.fillStyle = maxed ? '#5f0' : ready ? '#fe0' : '#fff'; x.font = 'bold 13px monospace';
+const tierTxt = maxed ? 'MAX TIER COMPLETE!' : 'STAGE ' + (stgIdx + 1) + '/' + gl.st.length + ' (+' + curStg.r + ' COINS)';
+x.fillText(gl.n + ' — ' + tierTxt, 40, by + 20);
 x.fillStyle = '#9ab'; x.font = '12px monospace';
-x.fillText(gl.d, 40, by + 42);
-btn(W - 190, by + 9, 150, 36, claimed ? 'CLAIMED' : ready ? 'CLAIM +' + gl.r : 'LOCKED',
-claimed ? '#5f0' : ready ? '#fe0' : '#456', () => {
-if (!claimed && ready) { sv.goals.push(gl.id); sv.c += gl.r; save(); sfx('coin'); }
+x.fillText(curStg.d + ' (' + Math.min(curVal, curStg.t) + '/' + curStg.t + ')', 40, by + 40);
+const pctBar = Math.min(1, curVal / curStg.t);
+x.fillStyle = '#222'; x.fillRect(540, by + 22, 180, 10);
+x.fillStyle = maxed ? '#5f0' : ready ? '#fe0' : '#0fc'; x.fillRect(540, by + 22, 180 * pctBar, 10);
+btn(W - 190, by + 9, 150, 36, maxed ? 'ALL DONE' : ready ? 'CLAIM +' + curStg.r : 'IN PROGRESS',
+maxed ? '#5f0' : ready ? '#fe0' : '#456', () => {
+if (ready) {
+Reflect.set(sv.gLvl, gl.id, stgIdx + 1);
+sv.c += curStg.r; sv.totC = (sv.totC || 0) + curStg.r; save(); sfx('coin');
+}
 });
 });
 x.restore(); return;
@@ -710,16 +795,19 @@ x.fillText('• SLOW-MO (25c): Tap SLOW (or Q/1) during a run to slow speed by 4
 x.fillText('• PHASE TELEPORTER (35c): Tap WARP (or E/2) to blink forward & vaporize obstacles.', 42, cY + 108);
 x.fillText('• MODE SHIFTER (30c): Tap SHIFT (or R/3) to swap your current vehicle mode mid-run.', 42, cY + 126);
 x.fillStyle = '#5f0'; x.font = 'bold 15px monospace';
-x.fillText('4. GOALS, LORE SKINS & RACE MODE', 42, cY + 156);
+x.fillText('4. MULTI-STAGE GOALS, LORE SKINS & RACE MODE', 42, cY + 156);
 x.fillStyle = '#dce'; x.font = '12px monospace';
-x.fillText('• GOALS: Complete milestones to claim big coin payouts on the GOALS screen.', 42, cY + 176);
+x.fillText('• GOALS: Claim a stage reward and that goal levels up to an even bigger challenge!', 42, cY + 176);
 x.fillText('• RACE MODE: Toggle ON in the menu to race 3 AI rivals. Finish 1st for +30 Bonus Coins!', 42, cY + 194);
 x.fillText('• PRACTICE MODE: Drops green checkpoints automatically so you can practice hard parts.', 42, cY + 212);
 }
 x.restore(); return;
 }
 if (S.scr === 'menu') {
-const claimable = GOALS.filter(gl => !sv.goals.includes(gl.id) && gl.ok(sv)).length;
+const claimable = GOALS.filter(gl => {
+const idx = Reflect.get(sv.gLvl, gl.id) || 0;
+return idx < gl.st.length && gl.val(sv) >= gl.st.at(idx).t;
+}).length;
 x.fillStyle = '#fff'; x.font = 'bold 14px monospace';
 x.fillText('COINS: ' + sv.c + ' | BEST: ' + Math.floor(sv.best) + 'm', 16, 27);
 btn(W - 538, 8, 110, 28, claimable > 0 ? 'GOALS (' + claimable + '!)' : 'GOALS', claimable > 0 ? '#fe0' : '#5f0', () => { S.goalPg = 0; S.scr = 'goals'; });
@@ -734,7 +822,7 @@ x.textAlign = 'left';
 const startIdx = S.menuPg * 8;
 L.slice(startIdx, startIdx + 8).forEach((lv, i) => {
 const realIdx = startIdx + i, colIdx = i % 4, rowIdx = Math.floor(i / 4);
-btn(24 + colIdx * 232, 108 + rowIdx * 60, 220, 50, lv.n, lv.c, () => goL(realIdx), lv.end ? 'BEST: ' + Math.floor(sv.best) + 'm' : 'BEST: ' + (sv.lp[realIdx] || 0) + '%');
+btn(24 + colIdx * 232, 108 + rowIdx * 60, 220, 50, lv.n, lv.c, () => goL(realIdx), lv.end ? 'BEST: ' + Math.floor(sv.best) + 'm' : 'BEST: ' + (Reflect.get(sv.lp, realIdx) || 0) + '%');
 });
 btn(24, 244, 150, 50, S.menuPg === 0 ? 'LEVELS 9-12 >' : '< LEVELS 1-8', '#0af', () => { S.menuPg = S.menuPg === 0 ? 1 : 0; });
 btn(190, 244, 490, 50, 'SHOP, LORE SKINS & UPGRADES', '#fe0', () => { S.shopPg = 0; S.scr = 'shop'; },
@@ -761,9 +849,9 @@ Array.of('TELEPORTER', 'telCnt', 35, '#0fc', 'Tap WARP to skip hazard', drawTele
 Array.of('MODE SHIFTER', 'shfCnt', 30, '#fe0', 'Tap SHIFT to swap vehicle', drawShiftIcon)
 );
 ups.forEach((u, i) => {
-const cnt = sv[u.at(1)] || 0, bx = 30 + (i % 3) * 306, by = 102 + Math.floor(i / 3) * 96;
+const cnt = Reflect.get(sv, u.at(1)) || 0, bx = 30 + (i % 3) * 306, by = 102 + Math.floor(i / 3) * 96;
 btn(bx, by, 292, 78, u.at(0) + ' (' + cnt + '/5)', u.at(3), () => {
-if (cnt < 5 && sv.c >= u.at(2)) { sv.c -= u.at(2); sv[u.at(1)] = cnt + 1; save(); sfx('coin'); }
+if (cnt < 5 && sv.c >= u.at(2)) { sv.c -= u.at(2); Reflect.set(sv, u.at(1), cnt + 1); save(); sfx('coin'); }
 }, cnt >= 5 ? 'MAX OWNED' : u.at(2) + ' COINS — ' + u.at(4), u.at(5));
 });
 } else if (S.shopTab === 1) {
@@ -889,10 +977,10 @@ if (!S.go && !S.lc) {
 S.dist += S.curSpd * dt * 0.08;
 const p = S.p;
 if (l.end && S.dist > sv.best) { sv.best = S.dist; save(); }
-if (!l.end && !S.prac && pc > (sv.lp[S.li] || 0)) { sv.lp[S.li] = pc; save(); }
+if (!l.end && !S.prac && pc > (Reflect.get(sv.lp, S.li) || 0)) { Reflect.set(sv.lp, S.li, pc); save(); }
 if (!l.end && S.dist >= l.l) {
 S.lc = 1;
-if (S.race && rank === 1 && !S.prac) { S.rc += 30; sv.c += 30; sv.wins = (sv.wins || 0) + 1; save(); }
+if (S.race && rank === 1 && !S.prac) { S.rc += 30; sv.c += 30; sv.totC = (sv.totC || 0) + 30; sv.wins = (sv.wins || 0) + 1; save(); }
 bm(p.x + 16, p.y + 16, pCol, 24);
 }
 if (S.prac && p.gr && !S.paused) {
@@ -977,7 +1065,7 @@ x.fillText(e.t === 'sp' ? (e.v > 1 ? 'FAST' : '1X') : e.t === 'g' ? 'GRAV' : e.m
 }
 const pad = (e.t === 'c' || e.t === 'mg2' || e.t === 'shd2' || e.t === 'slw2' || e.t === 'j' || e.t === 'o') ? 0 : 9;
 if (!S.paused && p.x + pad < e.x + e.w - pad && p.x + G - pad > e.x + pad && p.y + pad < e.y + e.h - pad && p.y + G - pad > e.y + pad) {
-if (e.t === 'c' && !e.u) { e.u = 1; if (!S.prac) { S.rc++; sv.c++; save(); } sfx('coin'); bm(e.x + 12, e.y + 12, '#ffb700', 8); }
+if (e.t === 'c' && !e.u) { e.u = 1; if (!S.prac) { S.rc++; sv.c++; sv.totC = (sv.totC || 0) + 1; save(); } sfx('coin'); bm(e.x + 12, e.y + 12, '#ffb700', 8); }
 else if (e.t === 'mg2' && !e.u) { e.u = 1; S.mag = 9; sfx('portal'); bm(e.x + 12, e.y + 12, '#0fc', 10); }
 else if (e.t === 'shd2' && !e.u) { e.u = 1; S.shd = 1; sfx('portal'); bm(e.x + 12, e.y + 12, '#0af', 10); }
 else if (e.t === 'slw2' && !e.u) { e.u = 1; S.slwT = 5; sfx('portal'); bm(e.x + 12, e.y + 12, '#b4f', 10); }
