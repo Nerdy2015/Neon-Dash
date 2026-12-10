@@ -55,6 +55,13 @@ const L = Array.of(
 { n: '11: OMEGA GAUNTLET', s: 535, max: 860, l: 1920, c: '#f15' },
 { n: '12: ENDLESS RUN', s: 410, max: 820, l: 999999, c: '#fe0', end: 1 }
 );
+const RDIFFS = Array.of(
+{ n: 'OFF', col: '#456', mMin: 0, mMax: 0, sMin: 0, sMax: 0, rew: 0 },
+{ n: 'EASY', col: '#5f0', mMin: 0.88, mMax: 0.96, sMin: 0.55, sMax: 0.72, rew: 20 },
+{ n: 'MED', col: '#0af', mMin: 0.95, mMax: 1.03, sMin: 0.72, sMax: 0.86, rew: 35 },
+{ n: 'HARD', col: '#f0a', mMin: 1.01, mMax: 1.09, sMin: 0.85, sMax: 0.95, rew: 55 },
+{ n: 'EXPERT', col: '#f15', mMin: 1.06, mMax: 1.15, sMin: 0.93, sMax: 0.99, rew: 85 }
+);
 const COLS = Array.of(
 { id: 0, n: 'Theme', v: null, p: 0 },
 { id: 1, n: 'Cyan', v: '#0fc', p: 10 },
@@ -129,10 +136,20 @@ st: Array.of(
 id: 'win', n: 'RACE CHAMPION',
 val: (s) => s.wins || 0,
 st: Array.of(
-{ t: 1, r: 50, d: 'Win 1st Place in Race Mode' },
+{ t: 1, r: 50, d: 'Win 1st Place in Race Mode (Any Diff)' },
 { t: 3, r: 100, d: 'Win 3 Races in Race Mode' },
 { t: 7, r: 180, d: 'Win 7 Races in Race Mode' },
 { t: 15, r: 320, d: 'Win 15 Races in Race Mode' }
+)
+},
+{
+id: 'hwin', n: 'HARDCORE RACER',
+val: (s) => s.hWins || 0,
+st: Array.of(
+{ t: 1, r: 75, d: 'Win 1 Race on HARD or EXPERT' },
+{ t: 3, r: 160, d: 'Win 3 Races on HARD or EXPERT' },
+{ t: 7, r: 290, d: 'Win 7 Races on HARD or EXPERT' },
+{ t: 15, r: 500, d: 'Win 15 Races on HARD or EXPERT' }
 )
 },
 {
@@ -175,6 +192,16 @@ st: Array.of(
 )
 },
 {
+id: 'col', n: 'PALETTE ARTIST',
+val: (s) => s.uc.length,
+st: Array.of(
+{ t: 2, r: 25, d: 'Unlock 2 Neon Colors' },
+{ t: 4, r: 60, d: 'Unlock 4 Neon Colors' },
+{ t: 6, r: 120, d: 'Unlock 6 Neon Colors' },
+{ t: 8, r: 220, d: 'Unlock all 8 Neon Colors' }
+)
+},
+{
 id: 'pu', n: 'GADGET SPECIALIST',
 val: (s) => s.puUsed || 0,
 st: Array.of(
@@ -183,16 +210,37 @@ st: Array.of(
 { t: 25, r: 150, d: 'Activate 25 Shop Power-Ups' },
 { t: 50, r: 300, d: 'Activate 50 Shop Power-Ups' }
 )
+},
+{
+id: 'jmp', n: 'NEON JUMPMASTER',
+val: (s) => s.jumps || 0,
+st: Array.of(
+{ t: 25, r: 20, d: 'Perform 25 Jumps or Gravity Flips' },
+{ t: 100, r: 50, d: 'Perform 100 Jumps or Gravity Flips' },
+{ t: 300, r: 110, d: 'Perform 300 Jumps or Gravity Flips' },
+{ t: 750, r: 230, d: 'Perform 750 Jumps or Gravity Flips' }
+)
+},
+{
+id: 'att', n: 'PERSISTENT DASHER',
+val: (s) => s.totAtt || 0,
+st: Array.of(
+{ t: 10, r: 20, d: 'Attempt 10 Total Runs' },
+{ t: 35, r: 55, d: 'Attempt 35 Total Runs' },
+{ t: 80, r: 120, d: 'Attempt 80 Total Runs' },
+{ t: 200, r: 250, d: 'Attempt 200 Total Runs' }
+)
 }
 );
 let sv = {
-c: 0, totC: 0, puUsed: 0, magCnt: 0, shdCnt: 0, slwCnt: 0, telCnt: 0, shfCnt: 0,
+c: 0, totC: 0, puUsed: 0, jumps: 0, totAtt: 0, magCnt: 0, shdCnt: 0, slwCnt: 0, telCnt: 0, shfCnt: 0,
 uc: Array.of(0),
 uf: Array.of(0),
 uv: Array.of(0),
 ut: Array.of(0),
 gLvl: {},
 wins: 0,
+hWins: 0,
 sc: 0,
 sf: 0,
 svh: 0,
@@ -242,7 +290,7 @@ o.start(n); o.stop(n + 0.25);
 } catch (e) {}
 };
 const S = {
-scr: 'menu', paused: 0, adT: 0, helpPg: 0, goalPg: 0, shopPg: 0, shd: 0, slwT: 0, menuPg: 0, race: 0, finCount: 0, racers: new Array(),
+scr: 'menu', paused: 0, adT: 0, helpPg: 0, goalPg: 0, shopPg: 0, shd: 0, slwT: 0, menuPg: 0, raceDiff: 0, finCount: 0, racers: new Array(),
 shopTab: 0, li: 0, dist: 0, att: 1, tm: 0.7, st: 0, go: 0, lc: 0,
 prac: 0, cps: new Array(), cpT: 0, m: 'cube', g: 1, spdMult: 1, sp: 0, buf: 0, rob: 0,
 rc: 0, curSpd: 390, shk: 0, mag: 0,
@@ -266,7 +314,8 @@ S.P.push({ x: X, y: Y, vx: (Math.random() - 0.5) * 480, vy: (Math.random() - 0.5
 const spawnRacers = () => {
 S.racers.length = 0;
 S.finCount = 0;
-if (S.race) {
+if (S.raceDiff > 0) {
+const df = RDIFFS.at(S.raceDiff);
 const names = Array.of(
 Array.of('BLAZE', '#f15', 2),
 Array.of('VIPER', '#5f0', 4),
@@ -275,8 +324,8 @@ Array.of('GHOST', '#0af', 7)
 names.forEach((r, idx) => {
 S.racers.push({
 n: r.at(0), c: r.at(1), fid: r.at(2),
-mult: 0.96 + Math.random() * 0.09,
-skill: 0.72 + Math.random() * 0.22,
+mult: df.mMin + Math.random() * (df.mMax - df.mMin),
+skill: df.sMin + Math.random() * (df.sMax - df.sMin),
 dist: 1 + idx * 2, y: gY - G, dy: 0, r: 0, gr: 1, m: 'cube', g: 1, deadT: 0, finOrder: 0
 });
 });
@@ -316,6 +365,7 @@ S.g = 1; S.p.dy = 0; sfx('portal'); bm(S.p.x + 16, S.p.y + 16, '#fe0', 14);
 const rst = (n) => {
 if (n && !L.at(S.li).end) { S.li = (S.li + 1) % (L.length - 1); S.cps.length = 0; }
 S.shd = 0; S.slwT = 0;
+sv.totAtt = (sv.totAtt || 0) + 1; save();
 if (n) spawnRacers();
 if (!n && S.prac && S.cps.length > 0) {
 const cp = S.cps.at(-1);
@@ -342,9 +392,9 @@ if (S.go) { rst(0); return; }
 if (S.lc) { rst(1); return; }
 const p = S.p;
 if (S.m === 'ufo') {
-p.dy = -430 * S.g; p.gr = 0; sfx('jump'); bm(p.x + 12, p.y + 16, '#fff', 5);
+p.dy = -430 * S.g; p.gr = 0; sv.jumps = (sv.jumps || 0) + 1; sfx('jump'); bm(p.x + 12, p.y + 16, '#fff', 5);
 } else if (S.m === 'ball' && p.gr) {
-S.g *= -1; p.gr = 0; p.dy = 120 * S.g; sfx('jump'); bm(p.x + 16, p.y + 16, '#b4f', 6);
+S.g *= -1; p.gr = 0; p.dy = 120 * S.g; sv.jumps = (sv.jumps || 0) + 1; sfx('jump'); bm(p.x + 16, p.y + 16, '#b4f', 6);
 } else if (S.m === 'spider' && p.gr) {
 const oy = p.y + 16; S.g *= -1; p.gr = 0; p.dy = 0;
 p.y = S.g === 1 ? gY - G : cY;
@@ -354,7 +404,7 @@ if (S.g === 1 && e.y >= oy) p.y = Math.min(p.y, e.y - G);
 if (S.g === -1 && e.y + e.h <= oy) p.y = Math.max(p.y, e.y + e.h);
 }
 }
-p.gr = 1;
+p.gr = 1; sv.jumps = (sv.jumps || 0) + 1;
 S.B.push({ x: p.x + 16, y1: oy, y2: p.y + 16, l: 0.16 });
 S.shk = 4; sfx('jump'); bm(p.x + 16, p.y + 16, '#f30', 8);
 } else {
@@ -692,9 +742,9 @@ x.save(); x.translate(W / 2 - 90, cY + 145 + Math.sin(now * 0.008) * 22);
 drawShape(x, 'ship', 34, '#0fc', 0, 7); x.restore();
 } else if (scene === 1) {
 x.fillStyle = '#f0a'; x.font = 'bold 24px monospace';
-x.fillText('LIVE CUBE & PORTAL RACE MODE!', W / 2, cY + 66);
+x.fillText('4 RACE DIFFICULTIES: EASY TO EXPERT!', W / 2, cY + 66);
 x.fillStyle = '#fff'; x.font = '13px monospace';
-x.fillText('OUTRUN BLAZE, VIPER & GHOST — CRASHES SEND RIVALS BACK TO 0%!', W / 2, cY + 92);
+x.fillText('BEAT EXPERT AI RIVALS FOR +85 BONUS COINS PER VICTORY!', W / 2, cY + 92);
 const rCols = Array.of('#0fc', '#f15', '#5f0', '#0af');
 rCols.forEach((rc, idx) => {
 const rx = 250 + idx * 105 + Math.sin(now * 0.004 + idx) * 24;
@@ -714,9 +764,9 @@ x.restore();
 }
 } else {
 x.fillStyle = '#b4f'; x.font = 'bold 24px monospace';
-x.fillText('POWER-UP LAB: SHIELD, WARP & SLOW-MO', W / 2, cY + 66);
+x.fillText('12 PROGRESSIVE GOAL TRACKS!', W / 2, cY + 66);
 x.fillStyle = '#fff'; x.font = '13px monospace';
-x.fillText('SMASH THROUGH SPIKES WITH SHIELDS OR TELEPORT PAST HAZARDS!', W / 2, cY + 92);
+x.fillText('LEVEL UP YOUR ACHIEVEMENTS FOR MASSIVE COIN PAYOUTS!', W / 2, cY + 92);
 x.save(); x.translate(W / 2 - 80, cY + 150); drawMagnetIcon(x); x.restore();
 x.save(); x.translate(W / 2, cY + 150); drawShieldIcon(x); x.restore();
 x.save(); x.translate(W / 2 + 80, cY + 150); drawTeleIcon(x); x.restore();
@@ -730,9 +780,10 @@ if (S.adT <= 0) { sv.c += 10; sv.totC = (sv.totC || 0) + 10; save(); sfx('coin')
 x.restore(); return;
 }
 if (S.scr === 'goals') {
+const maxPages = Math.ceil(GOALS.length / 4);
 x.fillStyle = '#fff'; x.font = 'bold 14px monospace';
-x.fillText('PROGRESSIVE GOALS (PAGE ' + (S.goalPg + 1) + '/2) | COINS: ' + sv.c, 16, 27);
-btn(W - 250, 8, 130, 28, S.goalPg === 0 ? 'NEXT 4 GOALS >' : '< PREV 4 GOALS', '#0af', () => { S.goalPg = S.goalPg === 0 ? 1 : 0; });
+x.fillText('PROGRESSIVE GOALS (PAGE ' + (S.goalPg + 1) + '/' + maxPages + ') | COINS: ' + sv.c, 16, 27);
+btn(W - 250, 8, 130, 28, 'NEXT PAGE >', '#0af', () => { S.goalPg = (S.goalPg + 1) % maxPages; });
 btn(W - 110, 8, 94, 28, 'BACK', '#f15', () => { S.scr = 'menu'; });
 const sliceGoals = GOALS.slice(S.goalPg * 4, S.goalPg * 4 + 4);
 sliceGoals.forEach((gl, i) => {
@@ -795,11 +846,11 @@ x.fillText('• SLOW-MO (25c): Tap SLOW (or Q/1) during a run to slow speed by 4
 x.fillText('• PHASE TELEPORTER (35c): Tap WARP (or E/2) to blink forward & vaporize obstacles.', 42, cY + 108);
 x.fillText('• MODE SHIFTER (30c): Tap SHIFT (or R/3) to swap your current vehicle mode mid-run.', 42, cY + 126);
 x.fillStyle = '#5f0'; x.font = 'bold 15px monospace';
-x.fillText('4. MULTI-STAGE GOALS, LORE SKINS & RACE MODE', 42, cY + 156);
+x.fillText('4. RACE DIFFICULTIES & 12 MULTI-STAGE GOALS', 42, cY + 156);
 x.fillStyle = '#dce'; x.font = '12px monospace';
-x.fillText('• GOALS: Claim a stage reward and that goal levels up to an even bigger challenge!', 42, cY + 176);
-x.fillText('• RACE MODE: Toggle ON in the menu to race 3 AI rivals. Finish 1st for +30 Bonus Coins!', 42, cY + 194);
-x.fillText('• PRACTICE MODE: Drops green checkpoints automatically so you can practice hard parts.', 42, cY + 212);
+x.fillText('• RACE DIFFICULTY: Tap RACE in menu to pick EASY (+20c), MED (+35c), HARD (+55c), EXPERT (+85c).', 42, cY + 176);
+x.fillText('• GOALS: Claim a stage reward and that goal levels up to a tougher target!', 42, cY + 194);
+x.fillText('• PRACTICE MODE: Drops green checkpoints automatically so you can learn hard parts.', 42, cY + 212);
 }
 x.restore(); return;
 }
@@ -808,16 +859,17 @@ const claimable = GOALS.filter(gl => {
 const idx = Reflect.get(sv.gLvl, gl.id) || 0;
 return idx < gl.st.length && gl.val(sv) >= gl.st.at(idx).t;
 }).length;
+const df = RDIFFS.at(S.raceDiff);
 x.fillStyle = '#fff'; x.font = 'bold 14px monospace';
 x.fillText('COINS: ' + sv.c + ' | BEST: ' + Math.floor(sv.best) + 'm', 16, 27);
-btn(W - 538, 8, 110, 28, claimable > 0 ? 'GOALS (' + claimable + '!)' : 'GOALS', claimable > 0 ? '#fe0' : '#5f0', () => { S.goalPg = 0; S.scr = 'goals'; });
-btn(W - 418, 8, 128, 28, 'HOW TO PLAY', '#0fc', () => { S.helpPg = 0; S.scr = 'help'; });
-btn(W - 280, 8, 152, 28, S.race ? 'RACE MODE: ON' : 'RACE MODE: OFF', S.race ? '#f0a' : '#456', () => { S.race = !S.race; });
+btn(W - 552, 8, 112, 28, claimable > 0 ? 'GOALS (' + claimable + '!)' : 'GOALS', claimable > 0 ? '#fe0' : '#5f0', () => { S.goalPg = 0; S.scr = 'goals'; });
+btn(W - 432, 8, 120, 28, 'HOW TO PLAY', '#0fc', () => { S.helpPg = 0; S.scr = 'help'; });
+btn(W - 304, 8, 178, 28, 'RACE: ' + df.n + (S.raceDiff > 0 ? ' (+' + df.rew + 'c)' : ''), df.col, () => { S.raceDiff = (S.raceDiff + 1) % RDIFFS.length; });
 btn(W - 118, 8, 102, 28, sv.mute ? 'SOUND: OFF' : 'SOUND: ON', sv.mute ? '#f15' : '#0fc', () => { sv.mute = !sv.mute; save(); });
 x.fillStyle = '#0fc'; x.font = 'bold 28px monospace'; x.textAlign = 'center';
 x.fillText('NEON DASH', W / 2, 74);
 x.fillStyle = '#89a'; x.font = '12px monospace';
-x.fillText(S.race ? 'RACE AGAINST 3 AI RIVALS — FINISH 1ST FOR +30 BONUS COINS!' : 'TAP OR PRESS SPACE TO JUMP / FLY / ROBOT LEAP', W / 2, 94);
+x.fillText(S.raceDiff > 0 ? 'RACE MODE (' + df.n + ') — WIN 1ST PLACE FOR +' + df.rew + ' BONUS COINS!' : 'TAP OR PRESS SPACE TO JUMP / FLY / ROBOT LEAP', W / 2, 94);
 x.textAlign = 'left';
 const startIdx = S.menuPg * 8;
 L.slice(startIdx, startIdx + 8).forEach((lv, i) => {
@@ -901,14 +953,16 @@ const prog = l.end ? Math.min(1, S.dist / 3500) : Math.min(1, S.dist / l.l);
 S.curSpd = (l.s + (l.max - l.s) * prog) * S.spdMult;
 const pc = Math.min(100, Math.floor((S.dist / l.l) * 100));
 let rank = 1;
-if (S.race) {
+if (S.raceDiff > 0) {
+const df = RDIFFS.at(S.raceDiff);
 for (const rc of S.racers) {
 if (rc.finOrder > 0) { rank++; continue; }
 if (rc.deadT > 0) {
 rc.deadT -= dt;
 if (rc.deadT <= 0) {
 rc.dist = 0; rc.y = gY - G; rc.dy = 0; rc.r = 0; rc.gr = 1; rc.m = 'cube'; rc.g = 1;
-rc.mult = 0.96 + Math.random() * 0.09; rc.skill = 0.72 + Math.random() * 0.22;
+rc.mult = df.mMin + Math.random() * (df.mMax - df.mMin);
+rc.skill = df.sMin + Math.random() * (df.sMax - df.sMin);
 }
 } else {
 const rx = S.p.x + (rc.dist - S.dist) * 14;
@@ -980,7 +1034,13 @@ if (l.end && S.dist > sv.best) { sv.best = S.dist; save(); }
 if (!l.end && !S.prac && pc > (Reflect.get(sv.lp, S.li) || 0)) { Reflect.set(sv.lp, S.li, pc); save(); }
 if (!l.end && S.dist >= l.l) {
 S.lc = 1;
-if (S.race && rank === 1 && !S.prac) { S.rc += 30; sv.c += 30; sv.totC = (sv.totC || 0) + 30; sv.wins = (sv.wins || 0) + 1; save(); }
+if (S.raceDiff > 0 && rank === 1 && !S.prac) {
+const rw = RDIFFS.at(S.raceDiff).rew;
+S.rc += rw; sv.c += rw; sv.totC = (sv.totC || 0) + rw;
+sv.wins = (sv.wins || 0) + 1;
+if (S.raceDiff >= 3) sv.hWins = (sv.hWins || 0) + 1;
+save();
+}
 bm(p.x + 16, p.y + 16, pCol, 24);
 }
 if (S.prac && p.gr && !S.paused) {
@@ -988,14 +1048,14 @@ S.cpT += dt;
 if (S.cpT >= 2.2) { S.cpT = 0; S.cps.push({ dist: S.dist, st: S.st, m: S.m, g: S.g, spdMult: S.spdMult, y: p.y }); }
 }
 if (S.m === 'cube') {
-if ((S.sp || S.buf > 0) && p.gr) { p.dy = -800 * S.g; p.gr = 0; S.buf = 0; sfx('jump'); }
+if ((S.sp || S.buf > 0) && p.gr) { p.dy = -800 * S.g; p.gr = 0; S.buf = 0; sv.jumps = (sv.jumps || 0) + 1; sfx('jump'); }
 p.dy += 4500 * S.g * dt; p.y += p.dy * dt;
 if (S.g === 1 && p.y + G >= gY) { p.y = gY - G; p.dy = 0; p.gr = 1; p.r = 0; }
 else if (S.g === -1 && p.y <= cY) { p.y = cY; p.dy = 0; p.gr = 1; p.r = 0; }
 else p.r += 540 * S.g * dt;
 if ((S.g === 1 && p.y <= cY) || (S.g === -1 && p.y + G >= gY)) { S.go = 1; S.shk = 8; sfx('crash'); bm(p.x + 16, p.y + 16, pCol, 16); }
 } else if (S.m === 'robot') {
-if ((S.sp || S.buf > 0) && p.gr) { p.dy = -560 * S.g; p.gr = 0; S.buf = 0; S.rob = 0.24; sfx('jump'); }
+if ((S.sp || S.buf > 0) && p.gr) { p.dy = -560 * S.g; p.gr = 0; S.buf = 0; S.rob = 0.24; sv.jumps = (sv.jumps || 0) + 1; sfx('jump'); }
 if (S.sp && S.rob > 0) { p.dy -= 2450 * S.g * dt; S.rob -= dt; }
 p.dy += 4200 * S.g * dt; p.y += p.dy * dt; p.r = 0;
 if (S.g === 1 && p.y + G >= gY) { p.y = gY - G; p.dy = 0; p.gr = 1; }
@@ -1073,7 +1133,7 @@ else if (e.t === 'j') { p.dy = -1020 * S.g; p.gr = 0; S.shk = 3; sfx('orb'); bm(
 else if (e.t === 'p' && !e.u) { e.u = 1; S.m = e.m; S.g = 1; sfx('portal'); bm(p.x + 16, p.y + 16, pCol, 8); }
 else if (e.t === 'sp' && !e.u) { e.u = 1; S.spdMult = e.v; sfx('portal'); bm(p.x + 16, p.y + 16, '#fe0', 8); }
 else if (e.t === 'g' && !e.u) { e.u = 1; S.g *= -1; p.dy = 0; sfx('portal'); bm(p.x + 16, p.y + 16, '#0af', 8); }
-else if (e.t === 'o' && (S.buf > 0 || S.sp) && !e.u) { e.u = 1; S.buf = 0; p.dy = -800 * S.g; p.gr = 0; if (S.m === 'cube') p.r = 0; sfx('orb'); bm(e.x + 14, e.y + 14, '#fe0', 8); }
+else if (e.t === 'o' && (S.buf > 0 || S.sp) && !e.u) { e.u = 1; S.buf = 0; p.dy = -800 * S.g; p.gr = 0; sv.jumps = (sv.jumps || 0) + 1; if (S.m === 'cube') p.r = 0; sfx('orb'); bm(e.x + 14, e.y + 14, '#fe0', 8); }
 else if (e.t === 'b' && S.m !== 'wave' && S.g === 1 && p.y + G - p.dy * dt <= e.y + 24) { p.y = e.y - G; p.dy = 0; p.gr = 1; if (S.m === 'cube') p.r = 0; }
 else if (e.t === 'b' && S.m !== 'wave' && S.g === -1 && p.y - p.dy * dt >= e.y + e.h - 24) { p.y = e.y + e.h; p.dy = 0; p.gr = 1; if (S.m === 'cube') p.r = 0; }
 else if (e.t === 's' || e.t === 'b') {
@@ -1103,11 +1163,11 @@ const q = S.P.at(i); q.x += q.vx * dt; q.y += q.vy * dt;
 x.fillStyle = q.c; x.fillRect(q.x, q.y, 4, 4);
 if ((q.l -= dt) <= 0) S.P.splice(i, 1);
 }
-if (!l.end || S.race) {
+if (!l.end || S.raceDiff > 0) {
 const barX = W / 2 - 90, barW = 180;
 x.fillStyle = '#222'; x.fillRect(barX, 14, barW, 12);
 if (!l.end) { x.fillStyle = S.prac ? '#5f0' : l.c; x.fillRect(barX, 14, 1.8 * pc, 12); }
-if (S.race) {
+if (S.raceDiff > 0) {
 const span = l.end ? Math.max(400, S.dist + 120) : l.l;
 for (const rc of S.racers) {
 const rp = Math.max(0, Math.min(1, rc.dist / span));
@@ -1118,7 +1178,7 @@ x.fillStyle = '#fff'; x.fillRect(barX + pp * (barW - 6), 11, 6, 18);
 }
 }
 x.fillStyle = '#fff'; x.font = 'bold 12px monospace';
-const posTxt = S.race ? ' | POS ' + rank + '/4' : '';
+const posTxt = S.raceDiff > 0 ? ' | POS ' + rank + '/4' : '';
 x.fillText('LVL ' + l.n + ' | ' + (l.end ? Math.floor(S.dist) + 'm' : pc + '%') + posTxt + ' | COINS: ' + sv.c, 14, 25);
 if (!l.end) btn(W - 245, 8, 88, 28, S.prac ? 'PRAC: ON' : 'PRACTICE', S.prac ? '#5f0' : '#456', () => { S.prac = !S.prac; S.cps.length = 0; });
 btn(W - 148, 8, 86, 28, 'MENU', l.c, () => { S.paused = 0; S.scr = 'menu'; });
@@ -1138,7 +1198,8 @@ btn(W / 2 + 10, H / 2 + 4, 130, 42, 'RESTART', '#f15', () => { S.paused = 0; rst
 if (S.go || S.lc) {
 x.fillStyle = 'rgba(0,0,0,0.75)'; x.fillRect(0, cY, W, gY - cY);
 x.fillStyle = S.lc ? '#0fc' : '#f15'; x.font = 'bold 22px monospace'; x.textAlign = 'center';
-const winBonus = S.race && rank === 1 ? ' (1ST PLACE +30 BONUS!)' : S.race ? ' (FINISHED #' + rank + ')' : '';
+const df = RDIFFS.at(S.raceDiff);
+const winBonus = S.raceDiff > 0 && rank === 1 ? ' (1ST PLACE +' + df.rew + ' BONUS!)' : S.raceDiff > 0 ? ' (FINISHED #' + rank + ')' : '';
 const msg = S.lc
 ? (S.prac ? 'PRACTICE COMPLETE! Turn off Practice for Coins (TAP)' : 'LEVEL COMPLETE! +' + S.rc + ' Coins' + winBonus + ' (TAP)')
 : l.end ? 'CRASHED at ' + Math.floor(S.dist) + 'm! (TAP)'
