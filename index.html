@@ -42,23 +42,39 @@ document.body.appendChild(wrap);
 const x = c.getContext('2d', { alpha: false });
 const W = 960, H = 360, gY = H - 44, cY = 44, G = 32;
 const L = Array.of(
-{ n: '1: STEREO RUSH', s: 390, max: 600, l: 780, c: '#0fc' },
-{ n: '2: CYBER WAVE', s: 420, max: 650, l: 960, c: '#f0a' },
-{ n: '3: GRAVITY BALL', s: 430, max: 670, l: 1050, c: '#b4f' },
-{ n: '4: UFO CHAOS', s: 440, max: 690, l: 1140, c: '#0af' },
-{ n: '5: SPIDER CORE', s: 455, max: 720, l: 1240, c: '#f30' },
-{ n: '6: ROBOT FACTORY', s: 460, max: 730, l: 1320, c: '#5f0' },
-{ n: '7: HYPER MIX', s: 485, max: 770, l: 1480, c: '#f15' },
-{ n: '8: PLASMA TUNNEL', s: 495, max: 790, l: 1580, c: '#0fc' },
-{ n: '9: NEON OVERDRIVE', s: 510, max: 810, l: 1680, c: '#f0a' },
-{ n: '10: GRAVITY STORM', s: 520, max: 830, l: 1780, c: '#b4f' },
-{ n: '11: OMEGA GAUNTLET', s: 535, max: 860, l: 1920, c: '#f15' },
-{ n: '12: QUANTUM SHIFT', s: 545, max: 880, l: 2040, c: '#0af' },
-{ n: '13: CHRONO CITADEL', s: 555, max: 900, l: 2160, c: '#fe0' },
-{ n: '14: VOID REACTOR', s: 565, max: 920, l: 2280, c: '#b4f' },
-{ n: '15: SUPERNOVA', s: 575, max: 940, l: 2400, c: '#f50' },
-{ n: '16: CELESTIAL APEX', s: 590, max: 970, l: 2550, c: '#5f0' },
-{ n: 'ENDLESS RUN', s: 410, max: 850, l: 999999, c: '#fe0', end: 1 }
+{ n: '1: STEREO RUSH', s: 360, max: 520, l: 720, c: '#0fc' },
+{ n: '2: CYBER WAVE', s: 380, max: 550, l: 840, c: '#f0a' },
+{ n: '3: GRAVITY BALL', s: 390, max: 570, l: 920, c: '#b4f' },
+{ n: '4: UFO CHAOS', s: 400, max: 585, l: 1000, c: '#0af' },
+{ n: '5: SPIDER CORE', s: 410, max: 600, l: 1080, c: '#f30' },
+{ n: '6: ROBOT FACTORY', s: 420, max: 615, l: 1150, c: '#5f0' },
+{ n: '7: HYPER MIX', s: 430, max: 630, l: 1220, c: '#f15' },
+{ n: '8: PLASMA TUNNEL', s: 440, max: 645, l: 1300, c: '#0fc' },
+{ n: '9: NEON OVERDRIVE', s: 450, max: 660, l: 1380, c: '#f0a' },
+{ n: '10: GRAVITY STORM', s: 460, max: 675, l: 1460, c: '#b4f' },
+{ n: '11: PULSE REACTOR', s: 470, max: 690, l: 1540, c: '#0af' },
+{ n: '12: QUANTUM SHIFT', s: 480, max: 705, l: 1620, c: '#f30' },
+{ n: '13: CHRONO CITADEL', s: 490, max: 720, l: 1700, c: '#fe0' },
+{ n: '14: VOID MATRIX', s: 500, max: 735, l: 1780, c: '#b4f' },
+{ n: '15: SOLAR FLARE', s: 510, max: 750, l: 1860, c: '#f50' },
+{ n: '16: CYBER APEX', s: 520, max: 765, l: 1940, c: '#5f0' },
+{ n: '17: ASTRAL DRIFT', s: 530, max: 780, l: 2020, c: '#0fc' },
+{ n: '18: NEON VORTEX', s: 540, max: 795, l: 2100, c: '#f0a' },
+{ n: '19: ZERO GRAVITY', s: 550, max: 810, l: 2180, c: '#b4f' },
+{ n: '20: LASER LABYRINTH', s: 560, max: 825, l: 2260, c: '#0af' },
+{ n: '21: SHADOW WEB', s: 570, max: 840, l: 2340, c: '#f30' },
+{ n: '22: MECH FOUNDRY', s: 580, max: 855, l: 2420, c: '#5f0' },
+{ n: '23: PRISM OVERLOAD', s: 590, max: 870, l: 2500, c: '#fe0' },
+{ n: '24: DARK MATTER', s: 600, max: 885, l: 2580, c: '#f15' },
+{ n: '25: STARLIGHT RUSH', s: 610, max: 900, l: 2660, c: '#0fc' },
+{ n: '26: CRIMSON PULSE', s: 620, max: 915, l: 2740, c: '#f15' },
+{ n: '27: ETHER TUNNEL', s: 630, max: 930, l: 2820, c: '#b4f' },
+{ n: '28: TITAN CORE', s: 640, max: 945, l: 2900, c: '#f50' },
+{ n: '29: HYPERDRIVE X', s: 650, max: 960, l: 2980, c: '#0af' },
+{ n: '30: SUPERNOVA EX', s: 660, max: 975, l: 3060, c: '#fe0' },
+{ n: '31: CELESTIAL RIFT', s: 670, max: 990, l: 3150, c: '#f0a' },
+{ n: '32: OMEGA SINGULARITY', s: 685, max: 1020, l: 3300, c: '#f15' },
+{ n: 'ENDLESS RUN', s: 410, max: 880, l: 999999, c: '#fe0', end: 1 }
 );
 const END_IDX = L.length - 1;
 const RDIFFS = Array.of(
@@ -121,10 +137,10 @@ id: 'lvl', n: 'STAGE CONQUEROR',
 val: (s) => { let c = 0; for (let i = 0; i < END_IDX; i++) if ((Reflect.get(s.lp, i) || 0) >= 100) c++; return c; },
 st: Array.of(
 { t: 1, r: 40, d: 'Complete 100% of any 1 Level' },
-{ t: 4, r: 85, d: 'Complete 100% of any 4 Levels' },
-{ t: 8, r: 150, d: 'Complete 100% of any 8 Levels' },
-{ t: 12, r: 240, d: 'Complete 100% of any 12 Levels' },
-{ t: 16, r: 450, d: 'Complete all 16 Campaign Levels' }
+{ t: 8, r: 110, d: 'Complete 100% of any 8 Levels' },
+{ t: 16, r: 220, d: 'Complete 100% of any 16 Levels' },
+{ t: 24, r: 360, d: 'Complete 100% of any 24 Levels' },
+{ t: 32, r: 650, d: 'Complete all 32 Campaign Levels' }
 )
 },
 {
@@ -299,7 +315,7 @@ const S = {
 scr: 'menu', paused: 0, adT: 0, adId: 0, helpPg: 0, goalPg: 0, shopPg: 0, shd: 0, slwT: 0, menuPg: 0, raceDiff: 0, finCount: 0, racers: new Array(),
 shopTab: 0, li: 0, dist: 0, att: 1, tm: 0.7, st: 0, go: 0, lc: 0,
 prac: 0, cps: new Array(), cpT: 0, m: 'cube', g: 1, spdMult: 1, sp: 0, buf: 0, rob: 0,
-rc: 0, curSpd: 390, shk: 0, mag: 0,
+rc: 0, curSpd: 360, shk: 0, mag: 0,
 p: { x: 140, y: gY - G, s: G, dy: 0, r: 0, gr: 1 },
 E: new Array(), P: new Array(), T: new Array(), B: new Array(), btns: new Array(), stars: new Array(), lt: performance.now()
 };
@@ -345,7 +361,7 @@ if (sv.shdCnt > 0) { sv.shdCnt--; S.shd = 1; sv.puUsed = (sv.puUsed || 0) + 1; s
 };
 const useSlow = () => {
 if ((sv.slwCnt || 0) > 0 && S.slwT <= 0 && !S.go && !S.lc) {
-sv.slwCnt--; S.slwT = 6; sv.puUsed = (sv.puUsed || 0) + 1; save(); sfx('portal'); bm(S.p.x + 16, S.p.y + 16, '#b4f', 12);
+sv.slwCnt--; S.slwT = 6; sv.puUsed = (sv.puUsed || 0) + 1; save(); sfx('portal'); bm(S.p.x + 16, S.p.y + 16, '#b4f', 16);
 }
 };
 const useTeleport = () => {
@@ -356,8 +372,8 @@ S.dist += 22;
 S.E = S.E.filter(e => e.x > S.p.x + 280 || e.x + e.w < S.p.x - 20);
 S.p.y = S.g === 1 ? gY - G - 40 : cY + 40;
 S.p.dy = 0;
-S.B.push({ x: ox + 16, y1: oy, y2: S.p.y + 16, l: 0.25 });
-S.shk = 6; sfx('portal'); bm(S.p.x + 16, S.p.y + 16, '#0fc', 18);
+S.B.push({ x: ox + 16, y1: oy, y2: S.p.y + 16, l: 0.35 });
+S.shk = 6; sfx('portal'); bm(S.p.x + 16, S.p.y + 16, '#0fc', 22);
 }
 };
 const useShift = () => {
@@ -365,7 +381,7 @@ if ((sv.shfCnt || 0) > 0 && !S.go && !S.lc) {
 sv.shfCnt--; sv.puUsed = (sv.puUsed || 0) + 1; save();
 const order = Array.of('cube', 'ship', 'ufo', 'wave', 'ball', 'spider', 'robot');
 S.m = order.at((order.indexOf(S.m) + 1) % order.length);
-S.g = 1; S.p.dy = 0; sfx('portal'); bm(S.p.x + 16, S.p.y + 16, '#fe0', 14);
+S.g = 1; S.p.dy = 0; sfx('portal'); bm(S.p.x + 16, S.p.y + 16, '#fe0', 18);
 }
 };
 const rst = (n) => {
@@ -560,44 +576,45 @@ ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
 const ob = () => {
 S.st++;
 const X = W + 32, b = S.g === 1 ? gY : cY, spd = S.curSpd, sc = spd / 600, l = L.at(S.li);
-const pr = l.end ? Math.min(0.85, S.dist / 3500) : Math.min(1, S.dist / l.l);
-const gm = 1.85 - pr * 0.65;
+const diffScale = l.end ? Math.min(0.92, S.dist / 3800) : (S.li / 31) * 0.72 + Math.min(1, S.dist / l.l) * 0.28;
+const pr = Math.max(0.05, Math.min(1, diffScale));
+const gm = 2.05 - pr * 0.78;
 if (!l.end) {
-if (S.li === 0 && S.st === 9) { S.E.push({ t: 'p', m: 'ship', x: X, y: cY + 6, w: 26, h: gY - cY - 12 }); S.tm = 310 * gm / spd; return; }
-if (S.li === 1 && S.st === 5) { S.E.push({ t: 'p', m: 'wave', x: X, y: cY + 6, w: 26, h: gY - cY - 12 }); S.tm = 310 * gm / spd; return; }
-if (S.li === 1 && S.st === 14) { S.E.push({ t: 'sp', v: 1.25, x: X, y: cY + 6, w: 26, h: gY - cY - 12 }); S.tm = 280 * gm / spd; return; }
-if (S.li === 2 && S.st === 5) { S.E.push({ t: 'p', m: 'ball', x: X, y: cY + 6, w: 26, h: gY - cY - 12 }); S.tm = 310 * gm / spd; return; }
-if (S.li === 3 && S.st === 5) { S.E.push({ t: 'p', m: 'ufo', x: X, y: cY + 6, w: 26, h: gY - cY - 12 }); S.tm = 310 * gm / spd; return; }
-if (S.li === 4 && S.st === 4) { S.E.push({ t: 'p', m: 'spider', x: X, y: cY + 6, w: 26, h: gY - cY - 12 }); S.tm = 310 * gm / spd; return; }
-if (S.li === 5 && S.st === 4) { S.E.push({ t: 'p', m: 'robot', x: X, y: cY + 6, w: 26, h: gY - cY - 12 }); S.tm = 310 * gm / spd; return; }
-if (S.li === 5 && S.st === 14) { S.E.push({ t: 'sp', v: 1.22, x: X, y: cY + 6, w: 26, h: gY - cY - 12 }); S.tm = 280 * gm / spd; return; }
+if (S.li === 0 && S.st === 9) { S.E.push({ t: 'p', m: 'ship', x: X, y: cY + 6, w: 26, h: gY - cY - 12 }); S.tm = 330 * gm / spd; return; }
+if (S.li === 1 && S.st === 5) { S.E.push({ t: 'p', m: 'wave', x: X, y: cY + 6, w: 26, h: gY - cY - 12 }); S.tm = 330 * gm / spd; return; }
+if (S.li === 1 && S.st === 14) { S.E.push({ t: 'sp', v: 1.18, x: X, y: cY + 6, w: 26, h: gY - cY - 12 }); S.tm = 300 * gm / spd; return; }
+if (S.li === 2 && S.st === 5) { S.E.push({ t: 'p', m: 'ball', x: X, y: cY + 6, w: 26, h: gY - cY - 12 }); S.tm = 330 * gm / spd; return; }
+if (S.li === 3 && S.st === 5) { S.E.push({ t: 'p', m: 'ufo', x: X, y: cY + 6, w: 26, h: gY - cY - 12 }); S.tm = 330 * gm / spd; return; }
+if (S.li === 4 && S.st === 4) { S.E.push({ t: 'p', m: 'spider', x: X, y: cY + 6, w: 26, h: gY - cY - 12 }); S.tm = 330 * gm / spd; return; }
+if (S.li === 5 && S.st === 4) { S.E.push({ t: 'p', m: 'robot', x: X, y: cY + 6, w: 26, h: gY - cY - 12 }); S.tm = 330 * gm / spd; return; }
+if (S.li === 5 && S.st === 14) { S.E.push({ t: 'sp', v: 1.18, x: X, y: cY + 6, w: 26, h: gY - cY - 12 }); S.tm = 300 * gm / spd; return; }
 if (S.li >= 6 && S.st >= 3 && S.st % 5 === 0) {
 const ms = Array.of('robot', 'wave', 'spider', 'ship', 'ball', 'ufo', 'cube');
-S.E.push({ t: 'p', m: ms.at(Math.floor(S.st / 5) % ms.length), x: X, y: cY + 6, w: 26, h: gY - cY - 12 });
-S.tm = 285 * gm / spd; return;
+S.E.push({ t: 'p', m: ms.at((Math.floor(S.st / 5) + S.li) % ms.length), x: X, y: cY + 6, w: 26, h: gY - cY - 12 });
+S.tm = 305 * gm / spd; return;
 }
 if (S.st === 11 && S.li >= 2 && S.li !== 5) {
-S.E.push({ t: 'sp', v: S.spdMult > 1 ? 1 : 1.22, x: X, y: cY + 6, w: 26, h: gY - cY - 12 });
-S.tm = 260 * gm / spd; return;
+S.E.push({ t: 'sp', v: S.spdMult > 1 ? 1 : (S.li >= 24 ? 1.24 : 1.16), x: X, y: cY + 6, w: 26, h: gY - cY - 12 });
+S.tm = 280 * gm / spd; return;
 }
 } else if (S.st % 6 === 0) {
 const ms = Array.of('cube', 'ship', 'wave', 'ufo', 'ball', 'spider', 'robot');
 S.E.push({ t: 'p', m: ms.at(Math.floor(Math.random() * ms.length)), x: X, y: cY + 6, w: 26, h: gY - cY - 12 });
-S.tm = 310 * gm / spd; return;
+S.tm = 320 * gm / spd; return;
 }
-if (S.st % 13 === 0) {
+if (S.st % 12 === 0) {
 const pType = Array.of('mg2', 'shd2', 'slw2').at(Math.floor(Math.random() * 3));
-S.E.push({ t: pType, x: X + 10, y: cY + 60 + Math.random() * 140, w: 24, h: 24 });
+S.E.push({ t: pType, x: X + 10, y: cY + 60 + Math.random() * 140, w: 26, h: 26 });
 }
 if (S.m === 'wave') {
-const gp = (S.li >= 4 ? 175 : 195) - pr * 35;
-const md = cY + 95 + Math.sin(S.st * (0.55 + pr * 0.3)) * ((gY - cY - 190) / 2);
+const gp = 205 - pr * 48;
+const md = cY + 95 + Math.sin(S.st * (0.48 + pr * 0.36)) * ((gY - cY - 190) / 2);
 S.E.push({ t: 'b', x: X, y: cY, w: 42, h: md - gp / 2 - cY }, { t: 'b', x: X, y: md + gp / 2, w: 42, h: gY - (md + gp / 2) });
 if (S.st % 3 === 0) S.E.push({ t: 'c', x: X + 9, y: md - 12, w: 24, h: 24 });
-S.tm = 270 * gm / spd; return;
+S.tm = 285 * gm / spd; return;
 }
 if (S.m === 'ship' || S.m === 'ufo') {
-const gp = (S.m === 'ufo' ? 195 : 185) - pr * 30;
+const gp = (S.m === 'ufo' ? 210 : 200) - pr * 44;
 const th = 24 + Math.random() * (gY - cY - gp - 48);
 S.E.push(
 { t: 'b', x: X, y: cY, w: 38, h: th },
@@ -606,18 +623,19 @@ S.E.push(
 { t: 's', x: X + 4, y: cY + th + gp - 20, w: 30, h: 20 }
 );
 if (S.st % 3 === 0) S.E.push({ t: 'c', x: X + 7, y: cY + th + gp / 2 - 12, w: 24, h: 24 });
-S.tm = 400 * gm / spd; return;
+S.tm = 420 * gm / spd; return;
 }
 if (S.m === 'ball' || S.m === 'spider') {
 const fl = S.st % 2 === 1;
-S.E.push({ t: 's', x: X, y: fl ? gY - G : cY, w: G, h: G, f: !fl }, { t: 's', x: X + G, y: fl ? gY - G : cY, w: G, h: G, f: !fl });
+const cnt = pr > 0.78 ? 3 : 2;
+for (let i = 0; i < cnt; i++) S.E.push({ t: 's', x: X + i * G, y: fl ? gY - G : cY, w: G, h: G, f: !fl });
 if (S.st % 3 === 0) S.E.push({ t: 'c', x: X + 20, y: fl ? cY + 34 : gY - 58, w: 24, h: 24 });
-S.tm = 350 * gm / spd; return;
+S.tm = 370 * gm / spd; return;
 }
 if (S.m === 'robot') {
 const r = Math.random();
 if (r < 0.36) {
-const tiers = S.st % 2 === 0 ? 3 : 2;
+const tiers = pr > 0.65 && S.st % 2 === 0 ? 3 : 2;
 const bw = Math.max(G * 2, Math.round(G * 2.5 * sc));
 S.E.push(
 { t: 'b', x: X, y: S.g === 1 ? b - G : b, w: bw, h: G },
@@ -626,10 +644,10 @@ S.E.push(
 if (S.st % 2 === 0) S.E.push({ t: 'c', x: X + bw + G * 1.4, y: S.g === 1 ? b - G * tiers - 34 : b + G * tiers + 10, w: 24, h: 24 });
 S.tm = ((bw * 2 + G * 3) * gm) / spd; return;
 } else if (r < 0.68) {
-const cnt = pr > 0.5 ? 4 : 3;
+const cnt = pr > 0.75 ? 4 : pr > 0.35 ? 3 : 2;
 for (let i = 0; i < cnt; i++) S.E.push({ t: 's', x: X + i * G, y: S.g === 1 ? b - G : b, w: G, h: G, f: S.g === -1 });
 if (S.st % 2 === 0) S.E.push({ t: 'c', x: X + G * 1.5, y: S.g === 1 ? b - 105 : b + 80, w: 24, h: 24 });
-S.tm = (430 * sc * gm) / spd; return;
+S.tm = (440 * sc * gm) / spd; return;
 }
 }
 const r = Math.random();
@@ -639,13 +657,14 @@ S.E.push(
 { t: 's', x: X + 48, y: S.g === 1 ? b - G : b, w: G, h: G, f: S.g === -1 },
 { t: 's', x: X + 80, y: S.g === 1 ? b - G : b, w: G, h: G, f: S.g === -1 }
 );
+if (pr > 0.8) S.E.push({ t: 's', x: X + 112, y: S.g === 1 ? b - G : b, w: G, h: G, f: S.g === -1 });
 if (S.st % 2 === 0) S.E.push({ t: 'c', x: X + 64, y: S.g === 1 ? b - 115 : b + 90, w: 24, h: 24 });
-S.tm = 410 * sc * gm / spd;
+S.tm = 425 * sc * gm / spd;
 } else if (r < 0.48) {
-const cnt = pr > 0.72 ? 3 : pr > 0.35 ? 2 : 1;
+const cnt = pr > 0.85 ? 4 : pr > 0.55 ? 3 : pr > 0.22 ? 2 : 1;
 for (let i = 0; i < cnt; i++) S.E.push({ t: 's', x: X + i * G, y: S.g === 1 ? b - G : b, w: G, h: G, f: S.g === -1 });
 if (S.st % 2 === 0) S.E.push({ t: 'c', x: X + 14, y: S.g === 1 ? b - 86 : b + 62, w: 24, h: 24 });
-S.tm = 390 * sc * gm / spd;
+S.tm = 405 * sc * gm / spd;
 } else if (r < 0.74) {
 const bw = Math.max(G * 2, Math.round(G * 3 * sc));
 S.E.push(
@@ -656,15 +675,15 @@ S.E.push(
 if (S.st % 2 === 0) S.E.push({ t: 'c', x: X + bw + G * 1.5, y: S.g === 1 ? b - G * 2 - 34 : b + G * 2 + 10, w: 24, h: 24 });
 S.tm = (bw * 2 + G * 3) * gm / spd;
 } else if (r < 0.9) {
-const pit = pr > 0.7 ? 4 : 3;
+const pit = pr > 0.82 ? 4 : pr > 0.4 ? 3 : 2;
 for (let i = 0; i < pit; i++) S.E.push({ t: 's', x: X + i * G, y: S.g === 1 ? b - G : b, w: G, h: G, f: S.g === -1 });
-S.E.push({ t: 'o', x: X + G * 1.1, y: S.g === 1 ? b - 74 : b + 46, w: 28, h: 28 }, { t: 'c', x: X + G * 2.2, y: S.g === 1 ? b - 114 : b + 90, w: 24, h: 24 });
-S.tm = 440 * sc * gm / spd;
+S.E.push({ t: 'o', x: X + G * (pit * 0.35), y: S.g === 1 ? b - 74 : b + 46, w: 28, h: 28 }, { t: 'c', x: X + G * (pit * 0.75), y: S.g === 1 ? b - 114 : b + 90, w: 24, h: 24 });
+S.tm = 455 * sc * gm / spd;
 } else {
 S.E.push({ t: 'g', x: X, y: cY + 10, w: 24, h: gY - cY - 20 });
-const nb = -S.g === 1 ? gY : cY, off = Math.round(210 * sc);
+const nb = -S.g === 1 ? gY : cY, off = Math.round(220 * sc);
 S.E.push({ t: 's', x: X + off, y: -S.g === 1 ? nb - G : nb, w: G, h: G, f: S.g === 1 });
-S.tm = (off + 260) * gm / spd;
+S.tm = (off + 275) * gm / spd;
 }
 };
 const btn = (bx, by, bw, bh, txt, col, fn, sub = '', prev = null) => {
@@ -698,6 +717,25 @@ ctx.beginPath(); ctx.moveTo(-8, 4); ctx.lineTo(0, -8); ctx.lineTo(8, 4); ctx.mov
 const drawShiftIcon = (ctx) => {
 ctx.strokeStyle = '#fe0'; ctx.lineWidth = 2;
 ctx.strokeRect(-8, -8, 10, 10); ctx.beginPath(); ctx.arc(4, 4, 6, 0, 7); ctx.stroke();
+};
+const drawPickupOrb = (ctx, cx, cy, col, iconFn, now) => {
+const pulse = 15 + Math.sin(now * 0.008) * 3;
+ctx.save();
+ctx.translate(cx, cy);
+ctx.fillStyle = col;
+ctx.globalAlpha = 0.16;
+ctx.beginPath(); ctx.arc(0, 0, pulse + 4, 0, 7); ctx.fill();
+ctx.globalAlpha = 0.9;
+ctx.strokeStyle = col;
+ctx.lineWidth = 2;
+ctx.beginPath(); ctx.arc(0, 0, pulse, 0, 7); ctx.stroke();
+for (let k = 0; k < 2; k++) {
+const ang = now * 0.006 + k * Math.PI;
+ctx.fillStyle = '#fff';
+ctx.fillRect(Math.cos(ang) * (pulse + 2) - 2, Math.sin(ang) * (pulse + 2) - 2, 4, 4);
+}
+iconFn(ctx);
+ctx.restore();
 };
 const startAd = () => {
 S.adT = 25.0;
@@ -741,9 +779,9 @@ x.fillText('CLIP ' + (scene + 1) + '/3 • REWARD: +10 COINS', W - 122, cY + 29)
 x.textAlign = 'center';
 if (S.adId === 0) {
 x.fillStyle = '#0fc'; x.font = 'bold 24px monospace';
-x.fillText(scene === 0 ? 'NEON DASH: HYPER DRIVE' : scene === 1 ? '16 STAGES + ENDLESS RUN!' : 'UNLOCK DRAGON SCALE TRAILS!', W / 2, cY + 66);
+x.fillText(scene === 0 ? 'NEON DASH: 32 STAGES!' : scene === 1 ? 'SMOOTH CURVE -> EXTREME FINALE!' : 'UNLOCK DRAGON SCALE TRAILS!', W / 2, cY + 66);
 x.fillStyle = '#fff'; x.font = '13px monospace';
-x.fillText(scene === 0 ? 'DODGE LASER SPIKES & MASTER 7 VEHICLE PORTALS!' : scene === 1 ? 'CONQUER ALL 16 LEVELS TO UNLOCK ENDLESS MODE!' : 'EQUIP OVERLORD & CELESTIAL PHOENIX IN THE SHOP!', W / 2, cY + 92);
+x.fillText(scene === 0 ? 'DODGE LASER SPIKES & MASTER 7 VEHICLE PORTALS!' : scene === 1 ? 'CONQUER ALL 32 LEVELS TO UNLOCK ENDLESS MODE!' : 'EQUIP OVERLORD & CELESTIAL PHOENIX IN THE SHOP!', W / 2, cY + 92);
 for (let k = 0; k < 5; k++) {
 const sx = 240 + ((k * 110 - now * 0.28) % 480 + 480) % 480;
 x.fillStyle = '#f15'; x.beginPath(); x.moveTo(sx, gY - 26); x.lineTo(sx + 14, gY - 54); x.lineTo(sx + 28, gY - 26); x.fill();
@@ -766,9 +804,9 @@ x.fillStyle = '#5f0'; x.font = 'bold 24px monospace';
 x.fillText(scene === 0 ? 'CYBER GARAGE: POWER-UP LAB' : scene === 1 ? 'SHIELD, WARP & SLOW-MO TECH!' : '12 MULTI-STAGE GOAL TRACKS!', W / 2, cY + 66);
 x.fillStyle = '#fff'; x.font = '13px monospace';
 x.fillText(scene === 0 ? 'SMASH SPIKES WITH ENERGY SHIELDS & MAGNETS!' : scene === 1 ? 'TELEPORT PAST IMPOSSIBLE TRAPS IN A FLASH!' : 'LEVEL UP YOUR GOALS FOR HUGE COIN REWARDS!', W / 2, cY + 92);
-x.save(); x.translate(W / 2 - 90, cY + 150); drawMagnetIcon(x); x.restore();
-x.save(); x.translate(W / 2, cY + 150); drawShieldIcon(x); x.restore();
-x.save(); x.translate(W / 2 + 90, cY + 150); drawTeleIcon(x); x.restore();
+drawPickupOrb(x, W / 2 - 90, cY + 150, '#0fc', drawMagnetIcon, now);
+drawPickupOrb(x, W / 2, cY + 150, '#0af', drawShieldIcon, now);
+drawPickupOrb(x, W / 2 + 90, cY + 150, '#b4f', drawSlowIcon, now);
 }
 x.fillStyle = '#222'; x.fillRect(140, gY - 56, W - 280, 10);
 x.fillStyle = adCol; x.fillRect(140, gY - 56, (W - 280) * adProg, 10);
@@ -834,7 +872,7 @@ x.fillText('• WAVE: Hold to angle steeply upward, release to dive steeply down
 x.fillText('• BALL & SPIDER: Tap while touching floor/ceiling to flip gravity or warp instantly.', 42, cY + 176);
 x.fillText('• ROBOT: Tap for a short hop, or hold down longer for a high jet-assisted leap.', 42, cY + 194);
 x.fillStyle = '#0fc'; x.font = 'bold 12px monospace';
-x.fillText('TIP: Beat all 16 Campaign Levels to advance straight into Endless Mode!', 42, cY + 224);
+x.fillText('TIP: Beat all 32 Campaign Levels to advance straight into Endless Mode!', 42, cY + 224);
 } else {
 x.fillStyle = '#f0a'; x.font = 'bold 15px monospace';
 x.fillText('3. SHOP UPGRADES & IN-RUN POWER-UPS', 42, cY + 34);
@@ -868,14 +906,15 @@ btn(W - 118, 8, 102, 28, sv.mute ? 'SOUND: OFF' : 'SOUND: ON', sv.mute ? '#f15' 
 x.fillStyle = '#0fc'; x.font = 'bold 28px monospace'; x.textAlign = 'center';
 x.fillText('NEON DASH', W / 2, 74);
 x.fillStyle = '#89a'; x.font = '12px monospace';
-x.fillText(S.raceDiff > 0 ? 'RACE MODE (' + df.n + ') — WIN 1ST PLACE FOR +' + df.rew + ' BONUS COINS!' : '16 CAMPAIGN LEVELS + ENDLESS SURVIVAL MODE', W / 2, 94);
+x.fillText(S.raceDiff > 0 ? 'RACE MODE (' + df.n + ') — WIN 1ST PLACE FOR +' + df.rew + ' BONUS COINS!' : '32 CAMPAIGN LEVELS (PAGE ' + (S.menuPg + 1) + '/4) + ENDLESS SURVIVAL', W / 2, 94);
 x.textAlign = 'left';
 const startIdx = S.menuPg * 8;
 L.slice(startIdx, startIdx + 8).forEach((lv, i) => {
 const realIdx = startIdx + i, colIdx = i % 4, rowIdx = Math.floor(i / 4);
 btn(24 + colIdx * 232, 108 + rowIdx * 60, 220, 50, lv.n, lv.c, () => goL(realIdx), 'BEST: ' + (Reflect.get(sv.lp, realIdx) || 0) + '%');
 });
-btn(24, 244, 150, 50, S.menuPg === 0 ? 'LEVELS 9-16 >' : '< LEVELS 1-8', '#0af', () => { S.menuPg = S.menuPg === 0 ? 1 : 0; });
+const nextPg = (S.menuPg + 1) % 4;
+btn(24, 244, 150, 50, 'LEVELS ' + (nextPg * 8 + 1) + '-' + (nextPg * 8 + 8) + ' >', '#0af', () => { S.menuPg = nextPg; });
 btn(184, 244, 176, 50, 'ENDLESS MODE', '#fe0', () => goL(END_IDX), 'BEST: ' + Math.floor(sv.best) + 'm');
 btn(370, 244, 376, 50, 'SHOP & UPGRADES', '#f0a', () => { S.shopPg = 0; S.scr = 'shop'; },
 'Mag:' + (sv.magCnt||0) + ' Shd:' + (sv.shdCnt||0) + ' Slw:' + (sv.slwCnt||0) + ' Wrp:' + (sv.telCnt||0) + ' Shf:' + (sv.shfCnt||0),
@@ -1111,11 +1150,11 @@ x.fillStyle = e.u ? 'rgba(255,238,0,.2)' : '#fe0'; x.fill(); x.strokeStyle = '#f
 x.beginPath(); x.arc(e.x + 12, e.y + 12, 12, 0, 7);
 x.fillStyle = '#ffb700'; x.fill(); x.strokeStyle = '#fff'; x.stroke();
 } else if (e.t === 'mg2' && !e.u) {
-x.save(); x.translate(e.x + 12, e.y + 12); drawMagnetIcon(x); x.restore();
+drawPickupOrb(x, e.x + 13, e.y + 13, '#0fc', drawMagnetIcon, now);
 } else if (e.t === 'shd2' && !e.u) {
-x.save(); x.translate(e.x + 12, e.y + 12); drawShieldIcon(x); x.restore();
+drawPickupOrb(x, e.x + 13, e.y + 13, '#0af', drawShieldIcon, now);
 } else if (e.t === 'slw2' && !e.u) {
-x.save(); x.translate(e.x + 12, e.y + 12); drawSlowIcon(x); x.restore();
+drawPickupOrb(x, e.x + 13, e.y + 13, '#b4f', drawSlowIcon, now);
 } else if (e.t === 'sp' || e.t === 'g' || e.t === 'p') {
 x.fillStyle = e.t === 'sp' ? (e.v > 1 ? 'rgba(255,140,0,.45)' : 'rgba(80,255,0,.45)')
 : e.t === 'g' ? 'rgba(0,170,255,.45)' : 'rgba(255,0,170,.45)';
@@ -1126,9 +1165,9 @@ x.fillText(e.t === 'sp' ? (e.v > 1 ? 'FAST' : '1X') : e.t === 'g' ? 'GRAV' : e.m
 const pad = (e.t === 'c' || e.t === 'mg2' || e.t === 'shd2' || e.t === 'slw2' || e.t === 'j' || e.t === 'o') ? 0 : 9;
 if (!S.paused && p.x + pad < e.x + e.w - pad && p.x + G - pad > e.x + pad && p.y + pad < e.y + e.h - pad && p.y + G - pad > e.y + pad) {
 if (e.t === 'c' && !e.u) { e.u = 1; if (!S.prac) { S.rc++; sv.c++; sv.totC = (sv.totC || 0) + 1; save(); } sfx('coin'); bm(e.x + 12, e.y + 12, '#ffb700', 8); }
-else if (e.t === 'mg2' && !e.u) { e.u = 1; S.mag = 9; sfx('portal'); bm(e.x + 12, e.y + 12, '#0fc', 10); }
-else if (e.t === 'shd2' && !e.u) { e.u = 1; S.shd = 1; sfx('portal'); bm(e.x + 12, e.y + 12, '#0af', 10); }
-else if (e.t === 'slw2' && !e.u) { e.u = 1; S.slwT = 5; sfx('portal'); bm(e.x + 12, e.y + 12, '#b4f', 10); }
+else if (e.t === 'mg2' && !e.u) { e.u = 1; S.mag = 9; sfx('portal'); bm(e.x + 12, e.y + 12, '#0fc', 16); }
+else if (e.t === 'shd2' && !e.u) { e.u = 1; S.shd = 1; sfx('portal'); bm(e.x + 12, e.y + 12, '#0af', 16); }
+else if (e.t === 'slw2' && !e.u) { e.u = 1; S.slwT = 5; sfx('portal'); bm(e.x + 12, e.y + 12, '#b4f', 16); }
 else if (e.t === 'j') { p.dy = -1020 * S.g; p.gr = 0; S.shk = 3; sfx('orb'); bm(e.x + 14, e.y + 5, '#fe0', 8); }
 else if (e.t === 'p' && !e.u) { e.u = 1; S.m = e.m; S.g = 1; sfx('portal'); bm(p.x + 16, p.y + 16, pCol, 8); }
 else if (e.t === 'sp' && !e.u) { e.u = 1; S.spdMult = e.v; sfx('portal'); bm(p.x + 16, p.y + 16, '#fe0', 8); }
@@ -1147,14 +1186,36 @@ if (S.m === 'wave' || sv.st > 0) {
 for (let i = 0; i < S.T.length; i++) S.T.at(i).x -= S.curSpd * dt * 0.85;
 drawTrail(x, S.T, sv.st, pCol, now);
 }
-if (S.mag > 0) { x.strokeStyle = 'rgba(0,255,204,0.45)'; x.beginPath(); x.arc(p.x + 16, p.y + 16, 26, 0, 7); x.stroke(); }
-if (S.shd > 0) { x.strokeStyle = '#0af'; x.lineWidth = 2.5; x.beginPath(); x.arc(p.x + 16, p.y + 16, 23, 0, 7); x.stroke(); x.lineWidth = 1.5; }
-if (S.slwT > 0) { x.strokeStyle = '#b4f'; x.lineWidth = 2; x.beginPath(); x.arc(p.x + 16, p.y + 16, 29, 0, 7); x.stroke(); x.lineWidth = 1.5; }
+if (S.mag > 0) {
+const ma = now * 0.007;
+x.strokeStyle = '#0fc'; x.lineWidth = 2;
+x.beginPath(); x.arc(p.x + 16, p.y + 16, 26 + Math.sin(now * 0.01) * 3, ma, ma + 2.2); x.stroke();
+x.beginPath(); x.arc(p.x + 16, p.y + 16, 26 + Math.sin(now * 0.01) * 3, ma + Math.PI, ma + Math.PI + 2.2); x.stroke();
+x.lineWidth = 1.5;
+}
+if (S.shd > 0) {
+x.save(); x.translate(p.x + 16, p.y + 16); x.rotate(now * 0.003);
+x.strokeStyle = '#0af'; x.fillStyle = 'rgba(0,170,255,0.14)'; x.lineWidth = 2;
+x.beginPath();
+for (let k = 0; k < 6; k++) {
+const ang = (k * Math.PI) / 3;
+if (k === 0) x.moveTo(Math.cos(ang) * 25, Math.sin(ang) * 25);
+else x.lineTo(Math.cos(ang) * 25, Math.sin(ang) * 25);
+}
+x.closePath(); x.fill(); x.stroke(); x.restore();
+}
+if (S.slwT > 0) {
+const sa = now * 0.004;
+x.strokeStyle = '#b4f'; x.lineWidth = 2;
+x.beginPath(); x.arc(p.x + 16, p.y + 16, 30, 0, 7);
+x.moveTo(p.x + 16, p.y + 16); x.lineTo(p.x + 16 + Math.cos(sa) * 22, p.y + 16 + Math.sin(sa) * 22);
+x.stroke(); x.lineWidth = 1.5;
+}
 x.save(); x.translate(p.x + 16, p.y + 16); x.rotate((p.r * Math.PI) / 180);
 drawShape(x, S.m, G, pCol, sv.sf, sv.svh); x.restore();
 }
 for (let i = S.B.length - 1; i >= 0; i--) {
-const b = S.B.at(i); x.strokeStyle = '#f30'; x.lineWidth = 4;
+const b = S.B.at(i); x.strokeStyle = '#0fc'; x.lineWidth = 5;
 x.beginPath(); x.moveTo(b.x, b.y1); x.lineTo(b.x, b.y2); x.stroke();
 if ((b.l -= dt) <= 0) S.B.splice(i, 1);
 }
