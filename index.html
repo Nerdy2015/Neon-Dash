@@ -95,41 +95,62 @@ const COLS = Array.of(
 { id: 7, n: 'White', v: '#fff', p: 50 }
 );
 const FACES = Array.of(
-{ id: 0, n: 'Classic', p: 0 },
-{ id: 1, n: 'Smiley', p: 10 },
-{ id: 2, n: 'Shades', p: 15 },
-{ id: 3, n: 'Angry', p: 20 },
-{ id: 4, n: 'Robot', p: 25 },
-{ id: 5, n: 'Creeper', p: 30 },
-{ id: 6, n: 'Cat', p: 35 },
-{ id: 7, n: 'Ninja', p: 45 },
-{ id: 8, n: 'Cyclops', p: 50 },
-{ id: 9, n: 'Skull', p: 60 },
-{ id: 10, n: 'Crown', p: 75 },
-{ id: 11, n: 'Glitch', p: 90 },
-{ id: 12, n: 'Overlord', p: 110 },
-{ id: 13, n: 'Void Lich', p: 130 },
-{ id: 14, n: 'Solar Titan', p: 150 },
-{ id: 15, n: 'Chrono Sage', p: 180 }
+{ id: 0, n: 'Neon Core', p: 0 },
+{ id: 1, n: 'Cyber Smile', p: 10 },
+{ id: 2, n: 'Tactical Visor', p: 15 },
+{ id: 3, n: 'Rage Oni', p: 20 },
+{ id: 4, n: 'Mecha Unit', p: 25 },
+{ id: 5, n: 'Bio Creeper', p: 30 },
+{ id: 6, n: 'Neko Synth', p: 35 },
+{ id: 7, n: 'Shadow Shinobi', p: 45 },
+{ id: 8, n: 'Laser Cyclops', p: 50 },
+{ id: 9, n: 'Reaper Skull', p: 60 },
+{ id: 10, n: 'Emperor Crown', p: 75 },
+{ id: 11, n: 'Matrix Glitch', p: 90 },
+{ id: 12, n: 'Abyssal Overlord', p: 110 },
+{ id: 13, n: 'Void Lich', p: 135 },
+{ id: 14, n: 'Solar Titan', p: 160 },
+{ id: 15, n: 'Chrono Sage', p: 185 },
+{ id: 16, n: 'Abyssal Eye', p: 215 },
+{ id: 17, n: 'Mecha Samurai', p: 245 },
+{ id: 18, n: 'Galactic Core', p: 280 },
+{ id: 19, n: 'Omni Seraph', p: 320 }
 );
 const VEHICLES = Array.of(
-{ id: 0, n: 'Standard', p: 0 },
+{ id: 0, n: 'Standard Dart', p: 0 },
 { id: 1, n: 'Viper Interceptor', p: 20 },
-{ id: 2, n: 'Hyper Bolt', p: 35 },
+{ id: 2, n: 'Hyper Lightning', p: 35 },
 { id: 3, n: 'UFO Mothership', p: 50 },
 { id: 4, n: 'Stealth Reaper', p: 70 },
 { id: 5, n: 'Leviathan Mech', p: 95 },
 { id: 6, n: 'X-Wing Nova', p: 120 },
-{ id: 7, n: 'Celestial Phoenix', p: 150 }
+{ id: 7, n: 'Celestial Phoenix', p: 150 },
+{ id: 8, n: 'Nebula Cruiser', p: 185 },
+{ id: 9, n: 'Titan Dreadnought', p: 220 },
+{ id: 10, n: 'Valkyrie Wing', p: 260 },
+{ id: 11, n: 'Aether Leviathan', p: 310 }
 );
 const TRLS = Array.of(
-{ id: 0, n: 'Classic', p: 0 },
+{ id: 0, n: 'Classic Beam', p: 0 },
 { id: 1, n: 'Neon Pulse', p: 15 },
 { id: 2, n: 'Inferno Fire', p: 30 },
 { id: 3, n: 'Prism Rainbow', p: 45 },
 { id: 4, n: 'Dragon Scales', p: 65 },
 { id: 5, n: 'Cyber Scales', p: 85 },
-{ id: 6, n: 'Gold Wyrm Scales', p: 110 }
+{ id: 6, n: 'Gold Wyrm Scales', p: 110 },
+{ id: 7, n: 'Void Lightning', p: 145 },
+{ id: 8, n: 'Starlight Comet', p: 180 },
+{ id: 9, n: 'Celestial Scales', p: 225 }
+);
+const WHEEL = Array.of(
+{ n: '+15 COINS', col: '#fe0', fn: (s) => { s.c += 15; s.totC += 15; } },
+{ n: '+1 SHIELD', col: '#0af', fn: (s) => { s.shdCnt = Math.min(5, (s.shdCnt || 0) + 1); } },
+{ n: '+30 COINS', col: '#5f0', fn: (s) => { s.c += 30; s.totC += 30; } },
+{ n: '+1 WARP', col: '#0fc', fn: (s) => { s.telCnt = Math.min(5, (s.telCnt || 0) + 1); } },
+{ n: '+50 COINS', col: '#f0a', fn: (s) => { s.c += 50; s.totC += 50; } },
+{ n: '+1 SLOW-MO', col: '#b4f', fn: (s) => { s.slwCnt = Math.min(5, (s.slwCnt || 0) + 1); } },
+{ n: '+100 JACKPOT', col: '#f15', fn: (s) => { s.c += 100; s.totC += 100; } },
+{ n: '+1 MAGNET', col: '#fe0', fn: (s) => { s.magCnt = Math.min(5, (s.magCnt || 0) + 1); } }
 );
 const GOALS = Array.of(
 {
@@ -137,10 +158,11 @@ id: 'lvl', n: 'STAGE CONQUEROR',
 val: (s) => { let c = 0; for (let i = 0; i < END_IDX; i++) if ((Reflect.get(s.lp, i) || 0) >= 100) c++; return c; },
 st: Array.of(
 { t: 1, r: 40, d: 'Complete 100% of any 1 Level' },
-{ t: 8, r: 110, d: 'Complete 100% of any 8 Levels' },
-{ t: 16, r: 220, d: 'Complete 100% of any 16 Levels' },
-{ t: 24, r: 360, d: 'Complete 100% of any 24 Levels' },
-{ t: 32, r: 650, d: 'Complete all 32 Campaign Levels' }
+{ t: 5, r: 90, d: 'Complete 100% of any 5 Levels' },
+{ t: 10, r: 160, d: 'Complete 100% of any 10 Levels' },
+{ t: 16, r: 260, d: 'Complete 100% of any 16 Levels' },
+{ t: 24, r: 420, d: 'Complete 100% of any 24 Levels' },
+{ t: 32, r: 800, d: 'Complete all 32 Campaign Levels' }
 )
 },
 {
@@ -148,20 +170,22 @@ id: 'end', n: 'ENDLESS MARATHON',
 val: (s) => Math.floor(s.best || 0),
 st: Array.of(
 { t: 250, r: 35, d: 'Survive 250m in Endless Run' },
-{ t: 600, r: 75, d: 'Survive 600m in Endless Run' },
-{ t: 1200, r: 140, d: 'Survive 1,200m in Endless Run' },
-{ t: 2500, r: 240, d: 'Survive 2,500m in Endless Run' },
-{ t: 5000, r: 450, d: 'Survive 5,000m in Endless Run' }
+{ t: 750, r: 85, d: 'Survive 750m in Endless Run' },
+{ t: 1500, r: 160, d: 'Survive 1,500m in Endless Run' },
+{ t: 3000, r: 300, d: 'Survive 3,000m in Endless Run' },
+{ t: 6000, r: 550, d: 'Survive 6,000m in Endless Run' },
+{ t: 10000, r: 1000, d: 'Survive 10,000m in Endless Run' }
 )
 },
 {
 id: 'win', n: 'RACE CHAMPION',
 val: (s) => s.wins || 0,
 st: Array.of(
-{ t: 1, r: 50, d: 'Win 1st Place in Race Mode (Any Diff)' },
-{ t: 3, r: 100, d: 'Win 3 Races in Race Mode' },
-{ t: 7, r: 180, d: 'Win 7 Races in Race Mode' },
-{ t: 15, r: 320, d: 'Win 15 Races in Race Mode' }
+{ t: 1, r: 50, d: 'Win 1st Place in Race Mode' },
+{ t: 4, r: 110, d: 'Win 4 Races in Race Mode' },
+{ t: 10, r: 220, d: 'Win 10 Races in Race Mode' },
+{ t: 25, r: 420, d: 'Win 25 Races in Race Mode' },
+{ t: 50, r: 800, d: 'Win 50 Races in Race Mode' }
 )
 },
 {
@@ -169,9 +193,10 @@ id: 'hwin', n: 'HARDCORE RACER',
 val: (s) => s.hWins || 0,
 st: Array.of(
 { t: 1, r: 75, d: 'Win 1 Race on HARD or EXPERT' },
-{ t: 3, r: 160, d: 'Win 3 Races on HARD or EXPERT' },
-{ t: 7, r: 290, d: 'Win 7 Races on HARD or EXPERT' },
-{ t: 15, r: 500, d: 'Win 15 Races on HARD or EXPERT' }
+{ t: 4, r: 180, d: 'Win 4 Races on HARD or EXPERT' },
+{ t: 10, r: 350, d: 'Win 10 Races on HARD or EXPERT' },
+{ t: 25, r: 650, d: 'Win 25 Races on HARD or EXPERT' },
+{ t: 50, r: 1200, d: 'Win 50 Races on HARD or EXPERT' }
 )
 },
 {
@@ -179,9 +204,11 @@ id: 'coin', n: 'COIN TYCOON',
 val: (s) => s.totC || s.c || 0,
 st: Array.of(
 { t: 50, r: 25, d: 'Collect 50 Lifetime Coins' },
-{ t: 200, r: 65, d: 'Collect 200 Lifetime Coins' },
-{ t: 500, r: 130, d: 'Collect 500 Lifetime Coins' },
-{ t: 1200, r: 260, d: 'Collect 1,200 Lifetime Coins' }
+{ t: 250, r: 75, d: 'Collect 250 Lifetime Coins' },
+{ t: 750, r: 160, d: 'Collect 750 Lifetime Coins' },
+{ t: 2000, r: 340, d: 'Collect 2,000 Lifetime Coins' },
+{ t: 5000, r: 750, d: 'Collect 5,000 Lifetime Coins' },
+{ t: 10000, r: 1500, d: 'Collect 10,000 Lifetime Coins' }
 )
 },
 {
@@ -191,7 +218,8 @@ st: Array.of(
 { t: 3, r: 30, d: 'Unlock 3 Faces or Lore Skins' },
 { t: 7, r: 75, d: 'Unlock 7 Faces or Lore Skins' },
 { t: 12, r: 150, d: 'Unlock 12 Faces or Lore Skins' },
-{ t: 16, r: 300, d: 'Unlock all 16 Faces & Lore Skins' }
+{ t: 16, r: 280, d: 'Unlock 16 Faces or Lore Skins' },
+{ t: 20, r: 500, d: 'Unlock all 20 Faces & Lore Skins' }
 )
 },
 {
@@ -199,9 +227,9 @@ id: 'veh', n: 'FLEET COMMANDER',
 val: (s) => s.uv.length,
 st: Array.of(
 { t: 2, r: 35, d: 'Unlock 2 Vehicle Skins' },
-{ t: 4, r: 80, d: 'Unlock 4 Vehicle Skins' },
-{ t: 6, r: 150, d: 'Unlock 6 Vehicle Skins' },
-{ t: 8, r: 280, d: 'Unlock all 8 Vehicle Skins' }
+{ t: 5, r: 90, d: 'Unlock 5 Vehicle Skins' },
+{ t: 9, r: 210, d: 'Unlock 9 Vehicle Skins' },
+{ t: 12, r: 450, d: 'Unlock all 12 Vehicle Skins' }
 )
 },
 {
@@ -209,8 +237,9 @@ id: 'trl', n: 'TRAIL MASTER',
 val: (s) => s.ut.length,
 st: Array.of(
 { t: 2, r: 30, d: 'Unlock 2 Scales or Trails' },
-{ t: 4, r: 75, d: 'Unlock 4 Scales or Trails' },
-{ t: 7, r: 180, d: 'Unlock all 7 Scales & Trails' }
+{ t: 5, r: 85, d: 'Unlock 5 Scales or Trails' },
+{ t: 8, r: 190, d: 'Unlock 8 Scales or Trails' },
+{ t: 10, r: 380, d: 'Unlock all 10 Scales & Trails' }
 )
 },
 {
@@ -220,7 +249,7 @@ st: Array.of(
 { t: 2, r: 25, d: 'Unlock 2 Neon Colors' },
 { t: 4, r: 60, d: 'Unlock 4 Neon Colors' },
 { t: 6, r: 120, d: 'Unlock 6 Neon Colors' },
-{ t: 8, r: 220, d: 'Unlock all 8 Neon Colors' }
+{ t: 8, r: 240, d: 'Unlock all 8 Neon Colors' }
 )
 },
 {
@@ -228,19 +257,21 @@ id: 'pu', n: 'GADGET SPECIALIST',
 val: (s) => s.puUsed || 0,
 st: Array.of(
 { t: 3, r: 30, d: 'Activate 3 Shop Power-Ups' },
-{ t: 10, r: 70, d: 'Activate 10 Shop Power-Ups' },
-{ t: 25, r: 150, d: 'Activate 25 Shop Power-Ups' },
-{ t: 50, r: 300, d: 'Activate 50 Shop Power-Ups' }
+{ t: 12, r: 80, d: 'Activate 12 Shop Power-Ups' },
+{ t: 30, r: 180, d: 'Activate 30 Shop Power-Ups' },
+{ t: 75, r: 360, d: 'Activate 75 Shop Power-Ups' },
+{ t: 150, r: 700, d: 'Activate 150 Shop Power-Ups' }
 )
 },
 {
 id: 'jmp', n: 'NEON JUMPMASTER',
 val: (s) => s.jumps || 0,
 st: Array.of(
-{ t: 25, r: 20, d: 'Perform 25 Jumps or Gravity Flips' },
-{ t: 100, r: 50, d: 'Perform 100 Jumps or Gravity Flips' },
-{ t: 300, r: 110, d: 'Perform 300 Jumps or Gravity Flips' },
-{ t: 750, r: 230, d: 'Perform 750 Jumps or Gravity Flips' }
+{ t: 30, r: 20, d: 'Perform 30 Jumps or Flips' },
+{ t: 150, r: 55, d: 'Perform 150 Jumps or Flips' },
+{ t: 500, r: 130, d: 'Perform 500 Jumps or Flips' },
+{ t: 1500, r: 280, d: 'Perform 1,500 Jumps or Flips' },
+{ t: 4000, r: 600, d: 'Perform 4,000 Jumps or Flips' }
 )
 },
 {
@@ -248,39 +279,110 @@ id: 'att', n: 'PERSISTENT DASHER',
 val: (s) => s.totAtt || 0,
 st: Array.of(
 { t: 10, r: 20, d: 'Attempt 10 Total Runs' },
-{ t: 35, r: 55, d: 'Attempt 35 Total Runs' },
-{ t: 80, r: 120, d: 'Attempt 80 Total Runs' },
-{ t: 200, r: 250, d: 'Attempt 200 Total Runs' }
+{ t: 40, r: 60, d: 'Attempt 40 Total Runs' },
+{ t: 100, r: 140, d: 'Attempt 100 Total Runs' },
+{ t: 250, r: 300, d: 'Attempt 250 Total Runs' },
+{ t: 600, r: 650, d: 'Attempt 600 Total Runs' }
+)
+},
+{
+id: 'spin', n: 'FORTUNE SPINNER',
+val: (s) => s.totSpins || 0,
+st: Array.of(
+{ t: 1, r: 25, d: 'Spin the Daily Wheel 1 Time' },
+{ t: 4, r: 70, d: 'Spin the Daily Wheel 4 Times' },
+{ t: 12, r: 160, d: 'Spin the Daily Wheel 12 Times' },
+{ t: 30, r: 350, d: 'Spin the Daily Wheel 30 Times' }
+)
+},
+{
+id: 'dq', n: 'DAILY DEDICATION',
+val: (s) => s.totDaily || 0,
+st: Array.of(
+{ t: 1, r: 35, d: 'Claim 1 Daily Quest' },
+{ t: 5, r: 100, d: 'Claim 5 Daily Quests' },
+{ t: 15, r: 240, d: 'Claim 15 Daily Quests' },
+{ t: 35, r: 500, d: 'Claim 35 Daily Quests' }
+)
+},
+{
+id: 'portal', n: 'PORTAL VOYAGER',
+val: (s) => s.portals || 0,
+st: Array.of(
+{ t: 5, r: 25, d: 'Enter 5 Vehicle or Gravity Portals' },
+{ t: 25, r: 75, d: 'Enter 25 Vehicle or Gravity Portals' },
+{ t: 80, r: 180, d: 'Enter 80 Vehicle or Gravity Portals' },
+{ t: 200, r: 400, d: 'Enter 200 Vehicle or Gravity Portals' }
+)
+},
+{
+id: 'exp', n: 'EXPERT OVERLORD',
+val: (s) => s.expWins || 0,
+st: Array.of(
+{ t: 1, r: 100, d: 'Win 1 Race on EXPERT Difficulty' },
+{ t: 3, r: 250, d: 'Win 3 Races on EXPERT Difficulty' },
+{ t: 8, r: 550, d: 'Win 8 Races on EXPERT Difficulty' },
+{ t: 20, r: 1200, d: 'Win 20 Races on EXPERT Difficulty' }
 )
 }
 );
+const todayKey = () => new Date().toISOString().slice(0, 10);
 let sv = {
-c: 0, totC: 0, puUsed: 0, jumps: 0, totAtt: 0, magCnt: 0, shdCnt: 0, slwCnt: 0, telCnt: 0, shfCnt: 0,
-uc: Array.of(0),
-uf: Array.of(0),
-uv: Array.of(0),
-ut: Array.of(0),
-gLvl: {},
-wins: 0,
-hWins: 0,
-sc: 0,
-sf: 0,
-svh: 0,
-st: 0,
-best: 0,
-lp: {},
-mute: 0
+c: 0, totC: 0, puUsed: 0, jumps: 0, totAtt: 0, portals: 0, expWins: 0,
+totSpins: 0, totDaily: 0,
+magCnt: 0, shdCnt: 0, slwCnt: 0, telCnt: 0, shfCnt: 0,
+uc: Array.of(0), uf: Array.of(0), uv: Array.of(0), ut: Array.of(0),
+gLvl: {}, wins: 0, hWins: 0,
+sc: 0, sf: 0, svh: 0, st: 0, best: 0, lp: {}, mute: 0,
+dDate: '', dSpins: 0, dAdSpins: 0,
+dJmp: 0, dCoins: 0, dWins: 0, dClaim: Array.of()
 };
 try {
 const r = window.localStorage.getItem('gd_mini_sv_v9');
 if (r) sv = Object.assign(sv, JSON.parse(r));
 if (!sv.gLvl) sv.gLvl = {};
 if (!sv.totC) sv.totC = sv.c;
+if (!sv.dClaim) sv.dClaim = Array.of();
 } catch (e) {}
+const checkDailyReset = () => {
+const td = todayKey();
+if (sv.dDate !== td) {
+sv.dDate = td;
+sv.dSpins = 0;
+sv.dAdSpins = 0;
+sv.dJmp = 0;
+sv.dCoins = 0;
+sv.dWins = 0;
+sv.dClaim = Array.of();
+}
+};
+checkDailyReset();
 const save = () => {
 try { window.localStorage.setItem('gd_mini_sv_v9', JSON.stringify(sv)); } catch (e) {}
 };
-let ac = null;
+const DAILY_QUESTS = Array.of(
+{ id: 0, n: 'DAILY HOPPER', d: 'Jump or flip 35 times today', t: 35, r: 30, val: (s) => s.dJmp || 0 },
+{ id: 1, n: 'DAILY TREASURE', d: 'Collect 15 coins in runs today', t: 15, r: 40, val: (s) => s.dCoins || 0 },
+{ id: 2, n: 'DAILY CHAMPION', d: 'Win 1 Race (any difficulty) today', t: 1, r: 55, val: (s) => s.dWins || 0 }
+);
+let ac = null, bgmStep = 0, bgmTimer = 0;
+const BGM_NOTES = Array.of(130.8, 155.6, 196.0, 233.1, 261.6, 233.1, 196.0, 155.6, 174.6, 207.7, 261.6, 311.1, 196.0, 246.9, 293.7, 392.0);
+const playMusicStep = (active) => {
+if (sv.mute) return;
+try {
+if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+if (ac.state === 'suspended') ac.resume();
+const n = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+const freq = BGM_NOTES.at(bgmStep % BGM_NOTES.length) * (active ? 1 : 0.75);
+o.type = active ? 'triangle' : 'sine';
+o.frequency.setValueAtTime(freq, n);
+g.gain.setValueAtTime(active ? 0.032 : 0.018, n);
+g.gain.exponentialRampToValueAtTime(0.0008, n + 0.16);
+o.connect(g); g.connect(ac.destination);
+o.start(n); o.stop(n + 0.16);
+bgmStep++;
+} catch (e) {}
+};
 const sfx = (t) => {
 if (sv.mute) return;
 try {
@@ -293,26 +395,44 @@ o.type = 'square'; o.frequency.setValueAtTime(220, n); o.frequency.exponentialRa
 g.gain.setValueAtTime(0.08, n); g.gain.exponentialRampToValueAtTime(0.001, n + 0.09);
 o.start(n); o.stop(n + 0.09);
 } else if (t === 'orb') {
-o.type = 'triangle'; o.frequency.setValueAtTime(380, n); o.frequency.exponentialRampToValueAtTime(840, n + 0.12);
-g.gain.setValueAtTime(0.12, n); g.gain.exponentialRampToValueAtTime(0.001, n + 0.12);
-o.start(n); o.stop(n + 0.12);
+o.type = 'triangle'; o.frequency.setValueAtTime(380, n); o.frequency.exponentialRampToValueAtTime(920, n + 0.14);
+g.gain.setValueAtTime(0.13, n); g.gain.exponentialRampToValueAtTime(0.001, n + 0.14);
+o.start(n); o.stop(n + 0.14);
 } else if (t === 'coin') {
-o.type = 'sine'; o.frequency.setValueAtTime(880, n); o.frequency.setValueAtTime(1320, n + 0.05);
-g.gain.setValueAtTime(0.1, n); g.gain.exponentialRampToValueAtTime(0.001, n + 0.16);
-o.start(n); o.stop(n + 0.16);
+o.type = 'sine'; o.frequency.setValueAtTime(980, n); o.frequency.setValueAtTime(1480, n + 0.05);
+g.gain.setValueAtTime(0.11, n); g.gain.exponentialRampToValueAtTime(0.001, n + 0.17);
+o.start(n); o.stop(n + 0.17);
 } else if (t === 'portal') {
-o.type = 'sawtooth'; o.frequency.setValueAtTime(180, n); o.frequency.exponentialRampToValueAtTime(660, n + 0.18);
+o.type = 'sawtooth'; o.frequency.setValueAtTime(180, n); o.frequency.exponentialRampToValueAtTime(720, n + 0.18);
 g.gain.setValueAtTime(0.08, n); g.gain.exponentialRampToValueAtTime(0.001, n + 0.18);
 o.start(n); o.stop(n + 0.18);
+} else if (t === 'shield') {
+o.type = 'sine'; o.frequency.setValueAtTime(640, n); o.frequency.exponentialRampToValueAtTime(240, n + 0.22);
+g.gain.setValueAtTime(0.14, n); g.gain.exponentialRampToValueAtTime(0.001, n + 0.22);
+o.start(n); o.stop(n + 0.22);
+} else if (t === 'warp') {
+o.type = 'square'; o.frequency.setValueAtTime(300, n); o.frequency.exponentialRampToValueAtTime(1200, n + 0.16);
+g.gain.setValueAtTime(0.11, n); g.gain.exponentialRampToValueAtTime(0.001, n + 0.16);
+o.start(n); o.stop(n + 0.16);
+} else if (t === 'tick') {
+o.type = 'triangle'; o.frequency.setValueAtTime(740, n);
+g.gain.setValueAtTime(0.06, n); g.gain.exponentialRampToValueAtTime(0.001, n + 0.04);
+o.start(n); o.stop(n + 0.04);
+} else if (t === 'win') {
+o.type = 'triangle'; o.frequency.setValueAtTime(523, n); o.frequency.setValueAtTime(659, n + 0.08); o.frequency.setValueAtTime(784, n + 0.16); o.frequency.setValueAtTime(1046, n + 0.24);
+g.gain.setValueAtTime(0.13, n); g.gain.exponentialRampToValueAtTime(0.001, n + 0.4);
+o.start(n); o.stop(n + 0.4);
 } else if (t === 'crash') {
-o.type = 'sawtooth'; o.frequency.setValueAtTime(160, n); o.frequency.exponentialRampToValueAtTime(38, n + 0.25);
-g.gain.setValueAtTime(0.15, n); g.gain.exponentialRampToValueAtTime(0.001, n + 0.25);
-o.start(n); o.stop(n + 0.25);
+o.type = 'sawtooth'; o.frequency.setValueAtTime(160, n); o.frequency.exponentialRampToValueAtTime(36, n + 0.26);
+g.gain.setValueAtTime(0.15, n); g.gain.exponentialRampToValueAtTime(0.001, n + 0.26);
+o.start(n); o.stop(n + 0.26);
 }
 } catch (e) {}
 };
 const S = {
-scr: 'menu', paused: 0, adT: 0, adId: 0, helpPg: 0, goalPg: 0, shopPg: 0, shd: 0, slwT: 0, menuPg: 0, raceDiff: 0, finCount: 0, racers: new Array(),
+scr: 'menu', paused: 0, adT: 0, adId: 0, adMode: 'coin',
+spinAng: 0, spinVel: 0, spinRes: '', spinLastSeg: -1,
+helpPg: 0, goalPg: 0, shopPg: 0, shd: 0, slwT: 0, menuPg: 0, raceDiff: 0, finCount: 0, racers: new Array(),
 shopTab: 0, li: 0, dist: 0, att: 1, tm: 0.7, st: 0, go: 0, lc: 0,
 prac: 0, cps: new Array(), cpT: 0, m: 'cube', g: 1, spdMult: 1, sp: 0, buf: 0, rob: 0,
 rc: 0, curSpd: 360, shk: 0, mag: 0,
@@ -339,16 +459,17 @@ S.finCount = 0;
 if (S.raceDiff > 0) {
 const df = RDIFFS.at(S.raceDiff);
 const names = Array.of(
-Array.of('BLAZE', '#f15', 2),
-Array.of('VIPER', '#5f0', 4),
-Array.of('GHOST', '#0af', 7)
+Array.of('BLAZE', '#5f0', 2),
+Array.of('VIPER', '#f15', 4),
+Array.of('GHOST', '#0af', 7),
+Array.of('TITAN', '#0fc', 12)
 );
 names.forEach((r, idx) => {
 S.racers.push({
 n: r.at(0), c: r.at(1), fid: r.at(2),
 mult: df.mMin + Math.random() * (df.mMax - df.mMin),
 skill: df.sMin + Math.random() * (df.sMax - df.sMin),
-dist: 1 + idx * 2, y: gY - G, dy: 0, r: 0, gr: 1, m: 'cube', g: 1, deadT: 0, finOrder: 0
+dist: 1 + idx * 1.5, y: gY - G, dy: 0, r: 0, gr: 1, m: 'cube', g: 1, deadT: 0, finOrder: 0
 });
 });
 }
@@ -373,7 +494,7 @@ S.E = S.E.filter(e => e.x > S.p.x + 280 || e.x + e.w < S.p.x - 20);
 S.p.y = S.g === 1 ? gY - G - 40 : cY + 40;
 S.p.dy = 0;
 S.B.push({ x: ox + 16, y1: oy, y2: S.p.y + 16, l: 0.35 });
-S.shk = 6; sfx('portal'); bm(S.p.x + 16, S.p.y + 16, '#0fc', 22);
+S.shk = 6; sfx('warp'); bm(S.p.x + 16, S.p.y + 16, '#0fc', 22);
 }
 };
 const useShift = () => {
@@ -408,15 +529,20 @@ if (!n) S.att++;
 if (!S.prac || S.cps.length === 0) activatePowerups();
 };
 const goL = (i) => { S.li = i; S.scr = 'play'; S.cps.length = 0; rst(0); S.att = 1; spawnRacers(); };
+const addJumpStat = () => {
+sv.jumps = (sv.jumps || 0) + 1;
+checkDailyReset();
+sv.dJmp = (sv.dJmp || 0) + 1;
+};
 const triggerAction = () => {
 if (S.paused) return;
 if (S.go) { rst(0); return; }
 if (S.lc) { rst(1); return; }
 const p = S.p;
 if (S.m === 'ufo') {
-p.dy = -430 * S.g; p.gr = 0; sv.jumps = (sv.jumps || 0) + 1; sfx('jump'); bm(p.x + 12, p.y + 16, '#fff', 5);
+p.dy = -430 * S.g; p.gr = 0; addJumpStat(); sfx('jump'); bm(p.x + 12, p.y + 16, '#fff', 5);
 } else if (S.m === 'ball' && p.gr) {
-S.g *= -1; p.gr = 0; p.dy = 120 * S.g; sv.jumps = (sv.jumps || 0) + 1; sfx('jump'); bm(p.x + 16, p.y + 16, '#b4f', 6);
+S.g *= -1; p.gr = 0; p.dy = 120 * S.g; addJumpStat(); sfx('jump'); bm(p.x + 16, p.y + 16, '#b4f', 6);
 } else if (S.m === 'spider' && p.gr) {
 const oy = p.y + 16; S.g *= -1; p.gr = 0; p.dy = 0;
 p.y = S.g === 1 ? gY - G : cY;
@@ -426,9 +552,9 @@ if (S.g === 1 && e.y >= oy) p.y = Math.min(p.y, e.y - G);
 if (S.g === -1 && e.y + e.h <= oy) p.y = Math.max(p.y, e.y + e.h);
 }
 }
-p.gr = 1; sv.jumps = (sv.jumps || 0) + 1;
+p.gr = 1; addJumpStat();
 S.B.push({ x: p.x + 16, y1: oy, y2: p.y + 16, l: 0.16 });
-S.shk = 4; sfx('jump'); bm(p.x + 16, p.y + 16, '#f30', 8);
+S.shk = 4; sfx('warp'); bm(p.x + 16, p.y + 16, '#f30', 8);
 } else {
 S.buf = 0.16;
 }
@@ -468,24 +594,76 @@ S.rob = 0;
 const drawFace = (ctx, sz, col, fid) => {
 const h = sz / 2, s = sz / 32;
 ctx.fillStyle = col; ctx.fillRect(-h, -h, sz, sz);
+ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.fillRect(-h + 2, -h + 2, sz - 4, 4); ctx.fillRect(-h + 2, h - 6, sz - 4, 4);
 ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.strokeRect(-h, -h, sz, sz);
 ctx.fillStyle = '#0a0b12';
-if (fid === 0) ctx.fillRect(-6 * s, -6 * s, 12 * s, 12 * s);
-else if (fid === 1) { ctx.fillRect(-8 * s, -7 * s, 4 * s, 5 * s); ctx.fillRect(4 * s, -7 * s, 4 * s, 5 * s); ctx.fillRect(-8 * s, 4 * s, 16 * s, 3 * s); ctx.fillRect(-10 * s, 1 * s, 3 * s, 4 * s); ctx.fillRect(7 * s, 1 * s, 3 * s, 4 * s); }
-else if (fid === 2) { ctx.fillRect(-12 * s, -7 * s, 24 * s, 6 * s); ctx.fillStyle = '#fff'; ctx.fillRect(-9 * s, -6 * s, 4 * s, 2 * s); ctx.fillRect(3 * s, -6 * s, 4 * s, 2 * s); ctx.fillStyle = '#0a0b12'; ctx.fillRect(-5 * s, 5 * s, 10 * s, 3 * s); }
-else if (fid === 3) { ctx.fillRect(-9 * s, -7 * s, 6 * s, 4 * s); ctx.fillRect(3 * s, -7 * s, 6 * s, 4 * s); ctx.fillStyle = '#f15'; ctx.fillRect(-8 * s, -5 * s, 4 * s, 3 * s); ctx.fillRect(4 * s, -5 * s, 4 * s, 3 * s); ctx.fillStyle = '#0a0b12'; ctx.fillRect(-8 * s, 5 * s, 16 * s, 4 * s); }
-else if (fid === 4) { ctx.fillRect(-11 * s, -8 * s, 22 * s, 8 * s); ctx.fillStyle = '#0fc'; ctx.fillRect(-8 * s, -6 * s, 6 * s, 4 * s); ctx.fillRect(2 * s, -6 * s, 6 * s, 4 * s); ctx.fillStyle = '#0a0b12'; ctx.fillRect(-7 * s, 5 * s, 14 * s, 3 * s); }
-else if (fid === 5) { ctx.fillRect(-9 * s, -8 * s, 5 * s, 5 * s); ctx.fillRect(4 * s, -8 * s, 5 * s, 5 * s); ctx.fillRect(-4 * s, -2 * s, 8 * s, 8 * s); ctx.fillRect(-8 * s, 2 * s, 4 * s, 8 * s); ctx.fillRect(4 * s, 2 * s, 4 * s, 8 * s); }
-else if (fid === 6) { ctx.fillRect(-8 * s, -6 * s, 4 * s, 5 * s); ctx.fillRect(4 * s, -6 * s, 4 * s, 5 * s); ctx.fillRect(-2 * s, 1 * s, 4 * s, 3 * s); ctx.fillRect(-13 * s, 0, 5 * s, 2 * s); ctx.fillRect(8 * s, 0, 5 * s, 2 * s); }
-else if (fid === 7) { ctx.fillRect(-15 * s, -8 * s, 30 * s, 9 * s); ctx.fillStyle = '#fff'; ctx.fillRect(-9 * s, -5 * s, 6 * s, 3 * s); ctx.fillRect(3 * s, -5 * s, 6 * s, 3 * s); ctx.fillStyle = '#f15'; ctx.fillRect(-15 * s, -11 * s, 30 * s, 3 * s); }
-else if (fid === 8) { ctx.fillRect(-7 * s, -8 * s, 14 * s, 10 * s); ctx.fillStyle = '#fe0'; ctx.fillRect(-3 * s, -5 * s, 6 * s, 5 * s); ctx.fillStyle = '#0a0b12'; ctx.fillRect(-6 * s, 6 * s, 12 * s, 3 * s); }
-else if (fid === 9) { ctx.fillRect(-9 * s, -8 * s, 6 * s, 6 * s); ctx.fillRect(3 * s, -8 * s, 6 * s, 6 * s); ctx.fillRect(-2 * s, 0, 4 * s, 4 * s); ctx.fillRect(-7 * s, 6 * s, 3 * s, 5 * s); ctx.fillRect(-1 * s, 6 * s, 3 * s, 5 * s); ctx.fillRect(5 * s, 6 * s, 3 * s, 5 * s); }
-else if (fid === 10) { ctx.fillStyle = '#fe0'; ctx.fillRect(-10 * s, -13 * s, 20 * s, 4 * s); ctx.fillRect(-10 * s, -16 * s, 4 * s, 4 * s); ctx.fillRect(-2 * s, -16 * s, 4 * s, 4 * s); ctx.fillRect(6 * s, -16 * s, 4 * s, 4 * s); ctx.fillStyle = '#0a0b12'; ctx.fillRect(-8 * s, -5 * s, 5 * s, 5 * s); ctx.fillRect(3 * s, -5 * s, 5 * s, 5 * s); ctx.fillRect(-6 * s, 4 * s, 12 * s, 3 * s); }
-else if (fid === 11) { ctx.fillStyle = '#0fc'; ctx.fillRect(-12 * s, -8 * s, 9 * s, 5 * s); ctx.fillStyle = '#f0a'; ctx.fillRect(2 * s, -5 * s, 10 * s, 5 * s); ctx.fillStyle = '#0a0b12'; ctx.fillRect(-10 * s, 3 * s, 20 * s, 4 * s); ctx.fillStyle = '#fff'; ctx.fillRect(-4 * s, 4 * s, 8 * s, 2 * s); }
-else if (fid === 12) { ctx.fillStyle = '#f15'; ctx.fillRect(-13 * s, -15 * s, 4 * s, 7 * s); ctx.fillRect(9 * s, -15 * s, 4 * s, 7 * s); ctx.fillStyle = '#0a0b12'; ctx.fillRect(-10 * s, -7 * s, 20 * s, 7 * s); ctx.fillStyle = '#fe0'; ctx.fillRect(-7 * s, -5 * s, 5 * s, 3 * s); ctx.fillRect(2 * s, -5 * s, 5 * s, 3 * s); ctx.fillStyle = '#fff'; ctx.fillRect(-8 * s, 5 * s, 3 * s, 4 * s); ctx.fillRect(0, 5 * s, 3 * s, 4 * s); ctx.fillRect(6 * s, 5 * s, 3 * s, 4 * s); }
-else if (fid === 13) { ctx.fillStyle = '#120824'; ctx.fillRect(-12 * s, -12 * s, 24 * s, 24 * s); ctx.fillStyle = '#b4f'; ctx.fillRect(-8 * s, -6 * s, 5 * s, 5 * s); ctx.fillRect(3 * s, -6 * s, 5 * s, 5 * s); ctx.fillRect(-6 * s, 4 * s, 12 * s, 3 * s); }
-else if (fid === 14) { ctx.fillStyle = '#fe0'; ctx.fillRect(-14 * s, -14 * s, 28 * s, 4 * s); ctx.fillStyle = '#f50'; ctx.fillRect(-9 * s, -6 * s, 6 * s, 4 * s); ctx.fillRect(3 * s, -6 * s, 6 * s, 4 * s); ctx.fillStyle = '#fff'; ctx.fillRect(-5 * s, 3 * s, 10 * s, 4 * s); }
-else if (fid === 15) { ctx.fillStyle = '#0fc'; ctx.beginPath(); ctx.arc(0, 0, 11 * s, 0, 7); ctx.stroke(); ctx.fillStyle = '#fe0'; ctx.fillRect(-1 * s, -7 * s, 2 * s, 7 * s); ctx.fillRect(-1 * s, -1 * s, 6 * s, 2 * s); }
+if (fid === 0) {
+ctx.fillRect(-8 * s, -8 * s, 16 * s, 16 * s);
+ctx.fillStyle = col; ctx.fillRect(-4 * s, -4 * s, 8 * s, 8 * s);
+ctx.fillStyle = '#fff'; ctx.fillRect(-2 * s, -2 * s, 4 * s, 4 * s);
+} else if (fid === 1) {
+ctx.fillRect(-9 * s, -8 * s, 5 * s, 6 * s); ctx.fillRect(4 * s, -8 * s, 5 * s, 6 * s);
+ctx.fillStyle = '#fff'; ctx.fillRect(-8 * s, -7 * s, 2 * s, 2 * s); ctx.fillRect(5 * s, -7 * s, 2 * s, 2 * s);
+ctx.fillStyle = '#0a0b12'; ctx.fillRect(-9 * s, 4 * s, 18 * s, 3 * s); ctx.fillRect(-11 * s, 1 * s, 3 * s, 4 * s); ctx.fillRect(8 * s, 1 * s, 3 * s, 4 * s);
+} else if (fid === 2) {
+ctx.fillRect(-13 * s, -8 * s, 26 * s, 7 * s);
+ctx.fillStyle = '#0fc'; ctx.fillRect(-11 * s, -6 * s, 9 * s, 3 * s); ctx.fillRect(2 * s, -6 * s, 9 * s, 3 * s);
+ctx.fillStyle = '#fff'; ctx.fillRect(-10 * s, -6 * s, 3 * s, 1.5 * s); ctx.fillRect(3 * s, -6 * s, 3 * s, 1.5 * s);
+ctx.fillStyle = '#0a0b12'; ctx.fillRect(-5 * s, 5 * s, 10 * s, 3 * s);
+} else if (fid === 3) {
+ctx.fillStyle = '#f15'; ctx.fillRect(-13 * s, -15 * s, 4 * s, 6 * s); ctx.fillRect(9 * s, -15 * s, 4 * s, 6 * s);
+ctx.fillStyle = '#0a0b12'; ctx.fillRect(-10 * s, -8 * s, 7 * s, 4 * s); ctx.fillRect(3 * s, -8 * s, 7 * s, 4 * s);
+ctx.fillStyle = '#fe0'; ctx.fillRect(-8 * s, -6 * s, 4 * s, 3 * s); ctx.fillRect(4 * s, -6 * s, 4 * s, 3 * s);
+ctx.fillStyle = '#0a0b12'; ctx.fillRect(-9 * s, 4 * s, 18 * s, 5 * s);
+ctx.fillStyle = '#fff'; ctx.fillRect(-7 * s, 4 * s, 3 * s, 3 * s); ctx.fillRect(4 * s, 4 * s, 3 * s, 3 * s);
+} else if (fid === 4) {
+ctx.fillRect(-12 * s, -9 * s, 24 * s, 9 * s);
+ctx.fillStyle = '#0fc'; ctx.fillRect(-9 * s, -7 * s, 7 * s, 5 * s); ctx.fillRect(2 * s, -7 * s, 7 * s, 5 * s);
+ctx.fillStyle = '#0a0b12'; ctx.fillRect(-8 * s, 4 * s, 16 * s, 4 * s);
+ctx.fillStyle = '#fe0'; ctx.fillRect(-6 * s, 5 * s, 3 * s, 2 * s); ctx.fillRect(-1 * s, 5 * s, 3 * s, 2 * s); ctx.fillRect(4 * s, 5 * s, 3 * s, 2 * s);
+} else if (fid === 5) {
+ctx.fillRect(-9 * s, -8 * s, 5 * s, 5 * s); ctx.fillRect(4 * s, -8 * s, 5 * s, 5 * s); ctx.fillRect(-4 * s, -2 * s, 8 * s, 8 * s); ctx.fillRect(-8 * s, 2 * s, 4 * s, 8 * s); ctx.fillRect(4 * s, 2 * s, 4 * s, 8 * s);
+} else if (fid === 6) {
+ctx.fillStyle = '#fff'; ctx.fillRect(-13 * s, -15 * s, 5 * s, 5 * s); ctx.fillRect(8 * s, -15 * s, 5 * s, 5 * s);
+ctx.fillStyle = '#0a0b12'; ctx.fillRect(-8 * s, -6 * s, 4 * s, 5 * s); ctx.fillRect(4 * s, -6 * s, 4 * s, 5 * s);
+ctx.fillStyle = '#f0a'; ctx.fillRect(-2 * s, 1 * s, 4 * s, 3 * s);
+ctx.fillStyle = '#0a0b12'; ctx.fillRect(-13 * s, 0, 5 * s, 2 * s); ctx.fillRect(8 * s, 0, 5 * s, 2 * s);
+} else if (fid === 7) {
+ctx.fillRect(-15 * s, -8 * s, 30 * s, 9 * s); ctx.fillStyle = '#fff'; ctx.fillRect(-9 * s, -5 * s, 6 * s, 3 * s); ctx.fillRect(3 * s, -5 * s, 6 * s, 3 * s); ctx.fillStyle = '#f15'; ctx.fillRect(-15 * s, -11 * s, 30 * s, 3 * s);
+} else if (fid === 8) {
+ctx.fillRect(-8 * s, -9 * s, 16 * s, 11 * s); ctx.fillStyle = '#fe0'; ctx.fillRect(-4 * s, -6 * s, 8 * s, 6 * s); ctx.fillStyle = '#f15'; ctx.fillRect(-2 * s, -4 * s, 4 * s, 4 * s); ctx.fillStyle = '#0a0b12'; ctx.fillRect(-6 * s, 6 * s, 12 * s, 3 * s);
+} else if (fid === 9) {
+ctx.fillRect(-9 * s, -8 * s, 6 * s, 6 * s); ctx.fillRect(3 * s, -8 * s, 6 * s, 6 * s); ctx.fillRect(-2 * s, 0, 4 * s, 4 * s); ctx.fillRect(-7 * s, 6 * s, 3 * s, 5 * s); ctx.fillRect(-1 * s, 6 * s, 3 * s, 5 * s); ctx.fillRect(5 * s, 6 * s, 3 * s, 5 * s);
+} else if (fid === 10) {
+ctx.fillStyle = '#fe0'; ctx.fillRect(-11 * s, -13 * s, 22 * s, 4 * s); ctx.fillRect(-11 * s, -17 * s, 4 * s, 5 * s); ctx.fillRect(-2 * s, -17 * s, 4 * s, 5 * s); ctx.fillRect(7 * s, -17 * s, 4 * s, 5 * s); ctx.fillStyle = '#0a0b12'; ctx.fillRect(-8 * s, -5 * s, 5 * s, 5 * s); ctx.fillRect(3 * s, -5 * s, 5 * s, 5 * s); ctx.fillRect(-6 * s, 4 * s, 12 * s, 3 * s);
+} else if (fid === 11) {
+ctx.fillStyle = '#0fc'; ctx.fillRect(-12 * s, -8 * s, 9 * s, 5 * s); ctx.fillStyle = '#f0a'; ctx.fillRect(2 * s, -5 * s, 10 * s, 5 * s); ctx.fillStyle = '#0a0b12'; ctx.fillRect(-10 * s, 3 * s, 20 * s, 4 * s); ctx.fillStyle = '#fff'; ctx.fillRect(-4 * s, 4 * s, 8 * s, 2 * s);
+} else if (fid === 12) {
+ctx.fillStyle = '#f15'; ctx.fillRect(-13 * s, -16 * s, 4 * s, 8 * s); ctx.fillRect(9 * s, -16 * s, 4 * s, 8 * s); ctx.fillStyle = '#0a0b12'; ctx.fillRect(-11 * s, -8 * s, 22 * s, 8 * s); ctx.fillStyle = '#fe0'; ctx.fillRect(-8 * s, -6 * s, 6 * s, 3 * s); ctx.fillRect(2 * s, -6 * s, 6 * s, 3 * s); ctx.fillStyle = '#fff'; ctx.fillRect(-8 * s, 5 * s, 3 * s, 4 * s); ctx.fillRect(0, 5 * s, 3 * s, 4 * s); ctx.fillRect(6 * s, 5 * s, 3 * s, 4 * s);
+} else if (fid === 13) {
+ctx.fillStyle = '#120824'; ctx.fillRect(-12 * s, -12 * s, 24 * s, 24 * s); ctx.fillStyle = '#b4f'; ctx.fillRect(-8 * s, -6 * s, 5 * s, 5 * s); ctx.fillRect(3 * s, -6 * s, 5 * s, 5 * s); ctx.fillRect(-6 * s, 4 * s, 12 * s, 3 * s);
+} else if (fid === 14) {
+ctx.fillStyle = '#fe0'; ctx.fillRect(-14 * s, -14 * s, 28 * s, 4 * s); ctx.fillStyle = '#f50'; ctx.fillRect(-9 * s, -6 * s, 6 * s, 4 * s); ctx.fillRect(3 * s, -6 * s, 6 * s, 4 * s); ctx.fillStyle = '#fff'; ctx.fillRect(-5 * s, 3 * s, 10 * s, 4 * s);
+} else if (fid === 15) {
+ctx.strokeStyle = '#0fc'; ctx.beginPath(); ctx.arc(0, 0, 11 * s, 0, 7); ctx.stroke(); ctx.fillStyle = '#fe0'; ctx.fillRect(-1 * s, -7 * s, 2 * s, 7 * s); ctx.fillRect(-1 * s, -1 * s, 6 * s, 2 * s);
+} else if (fid === 16) {
+ctx.fillStyle = '#0a0b12'; ctx.beginPath(); ctx.ellipse(0, 0, 12 * s, 8 * s, 0, 0, 7); ctx.fill();
+ctx.fillStyle = '#f0a'; ctx.beginPath(); ctx.arc(0, 0, 6 * s, 0, 7); ctx.fill();
+ctx.fillStyle = '#fe0'; ctx.fillRect(-1.5 * s, -5 * s, 3 * s, 10 * s);
+} else if (fid === 17) {
+ctx.fillStyle = '#fe0'; ctx.fillRect(-14 * s, -13 * s, 28 * s, 4 * s); ctx.fillRect(-2 * s, -17 * s, 4 * s, 6 * s);
+ctx.fillStyle = '#0a0b12'; ctx.fillRect(-11 * s, -7 * s, 22 * s, 6 * s);
+ctx.fillStyle = '#0fc'; ctx.fillRect(-9 * s, -5 * s, 7 * s, 2.5 * s); ctx.fillRect(2 * s, -5 * s, 7 * s, 2.5 * s);
+ctx.fillStyle = '#fff'; ctx.fillRect(-8 * s, 3 * s, 16 * s, 6 * s);
+} else if (fid === 18) {
+ctx.fillStyle = '#0a0b12'; ctx.beginPath(); ctx.arc(0, 0, 12 * s, 0, 7); ctx.fill();
+ctx.strokeStyle = '#0fc'; ctx.beginPath(); ctx.ellipse(0, 0, 14 * s, 5 * s, -0.4, 0, 7); ctx.stroke();
+ctx.fillStyle = '#fe0'; ctx.beginPath(); ctx.arc(0, 0, 5 * s, 0, 7); ctx.fill();
+} else if (fid === 19) {
+ctx.strokeStyle = '#fe0'; ctx.beginPath(); ctx.ellipse(0, -14 * s, 9 * s, 2.5 * s, 0, 0, 7); ctx.stroke();
+ctx.fillStyle = '#fff'; ctx.fillRect(-9 * s, -6 * s, 6 * s, 4 * s); ctx.fillRect(3 * s, -6 * s, 6 * s, 4 * s);
+ctx.fillStyle = '#0fc'; ctx.fillRect(-6 * s, 4 * s, 12 * s, 3 * s);
+}
 };
 const drawShape = (ctx, mn, sz, col, fid, vid) => {
 const h = sz / 2;
@@ -493,7 +671,7 @@ if (mn === 'cube') { drawFace(ctx, sz, col, fid); return; }
 ctx.lineWidth = 1.5;
 if (mn === 'ship' || mn === 'wave') {
 if (vid === 1) {
-ctx.fillStyle = '#f50'; ctx.beginPath(); ctx.moveTo(-h, -4); ctx.lineTo(-h - 8, 0); ctx.lineTo(-h, 4); ctx.fill();
+ctx.fillStyle = '#f50'; ctx.beginPath(); ctx.moveTo(-h, -4); ctx.lineTo(-h - 9, 0); ctx.lineTo(-h, 4); ctx.fill();
 ctx.fillStyle = col; ctx.strokeStyle = '#fff'; ctx.beginPath();
 ctx.moveTo(h + 4, 0); ctx.lineTo(-2, -h * 0.85); ctx.lineTo(-h, -h * 0.9); ctx.lineTo(-h + 5, -2); ctx.lineTo(-h, h * 0.9); ctx.lineTo(-2, h * 0.85); ctx.closePath(); ctx.fill(); ctx.stroke();
 ctx.fillStyle = '#0fc'; ctx.beginPath(); ctx.ellipse(2, -1, 6, 3, 0, 0, 7); ctx.fill();
@@ -523,6 +701,24 @@ ctx.fillStyle = '#f50'; ctx.beginPath(); ctx.moveTo(-h, 0); ctx.lineTo(-h - 10, 
 ctx.fillStyle = '#fe0'; ctx.strokeStyle = '#f15'; ctx.beginPath();
 ctx.moveTo(h + 5, 0); ctx.lineTo(0, -h * 0.95); ctx.lineTo(-h + 2, -h * 0.5); ctx.lineTo(-h - 2, -h * 0.8); ctx.lineTo(-h + 4, 0); ctx.lineTo(-h - 2, h * 0.8); ctx.lineTo(-h + 2, h * 0.5); ctx.lineTo(0, h * 0.95); ctx.closePath(); ctx.fill(); ctx.stroke();
 ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(3, 0, 3, 0, 7); ctx.fill();
+} else if (vid === 8) {
+ctx.fillStyle = col; ctx.strokeStyle = '#0fc'; ctx.beginPath();
+ctx.moveTo(h + 5, 0); ctx.lineTo(2, -h * 0.5); ctx.lineTo(-h, -h * 0.85); ctx.lineTo(-h + 4, 0); ctx.lineTo(-h, h * 0.85); ctx.lineTo(2, h * 0.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+ctx.fillStyle = '#fe0'; ctx.fillRect(-2, -3, 10, 6);
+} else if (vid === 9) {
+ctx.fillStyle = '#252d4a'; ctx.strokeStyle = col;
+ctx.fillRect(-h, -h * 0.65, sz * 0.85, sz * 0.65); ctx.strokeRect(-h, -h * 0.65, sz * 0.85, sz * 0.65);
+ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(h + 5, 0); ctx.lineTo(h * 0.3, -h * 0.65); ctx.lineTo(h * 0.3, h * 0.65); ctx.closePath(); ctx.fill();
+ctx.fillStyle = '#f15'; ctx.fillRect(-h - 4, -6, 4, 4); ctx.fillRect(-h - 4, 2, 4, 4);
+} else if (vid === 10) {
+ctx.fillStyle = '#fff'; ctx.strokeStyle = '#fe0'; ctx.beginPath();
+ctx.moveTo(h + 5, 0); ctx.lineTo(-2, -h * 0.95); ctx.lineTo(-h, -h * 0.55); ctx.lineTo(-h + 6, 0); ctx.lineTo(-h, h * 0.55); ctx.lineTo(-2, h * 0.95); ctx.closePath(); ctx.fill(); ctx.stroke();
+ctx.fillStyle = col; ctx.fillRect(-4, -3, 11, 6);
+} else if (vid === 11) {
+ctx.fillStyle = '#0fc'; ctx.beginPath(); ctx.moveTo(-h, -4); ctx.lineTo(-h - 11, 0); ctx.lineTo(-h, 4); ctx.fill();
+ctx.fillStyle = col; ctx.strokeStyle = '#fe0'; ctx.beginPath();
+ctx.moveTo(h + 6, 0); ctx.lineTo(2, -h * 0.7); ctx.lineTo(-5, -h); ctx.lineTo(-h, -h * 0.6); ctx.lineTo(-h + 4, 0); ctx.lineTo(-h, h * 0.6); ctx.lineTo(-5, h); ctx.lineTo(2, h * 0.7); ctx.closePath(); ctx.fill(); ctx.stroke();
+ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(4, 0, 3.5, 0, 7); ctx.fill();
 } else {
 ctx.fillStyle = col; ctx.strokeStyle = '#fff'; ctx.beginPath();
 if (mn === 'wave') { ctx.moveTo(h, 0); ctx.lineTo(-h, -h * 0.7); ctx.lineTo(-h * 0.5, 0); ctx.lineTo(-h, h * 0.7); }
@@ -557,12 +753,33 @@ ctx.fillStyle = '#fff'; ctx.fillRect(-h * 0.5, h * 0.25, 6, h * 0.7); ctx.fillRe
 }
 };
 const drawTrail = (ctx, pts, tid, col, now) => {
-if (tid >= 4) {
+if (tid === 4 || tid === 5 || tid === 6 || tid === 9) {
 for (let i = 0; i < pts.length; i++) {
-const pt = pts.at(i), rad = 3 + (i / pts.length) * 6;
-ctx.fillStyle = tid === 6 ? (i % 2 === 0 ? '#fe0' : '#f50') : tid === 5 ? (i % 2 === 0 ? '#0fc' : '#b4f') : (i % 2 === 0 ? col : '#fff');
+const pt = pts.at(i), rad = 3 + (i / pts.length) * 6.5;
+ctx.fillStyle = tid === 9 ? 'hsl(' + ((pt.h + i * 25) % 360) + ',100%,62%)'
+: tid === 6 ? (i % 2 === 0 ? '#fe0' : '#f50')
+: tid === 5 ? (i % 2 === 0 ? '#0fc' : '#b4f')
+: (i % 2 === 0 ? col : '#fff');
 ctx.beginPath(); ctx.arc(pt.x, pt.y, rad, 0, 7); ctx.fill();
 ctx.strokeStyle = '#0a0b12'; ctx.lineWidth = 1; ctx.stroke();
+}
+return;
+}
+if (tid === 7) {
+ctx.strokeStyle = '#b4f'; ctx.lineWidth = 3; ctx.beginPath();
+for (let i = 0; i < pts.length; i++) {
+const pt = pts.at(i), jit = (i % 2 === 0 ? -5 : 5);
+if (i === 0) ctx.moveTo(pt.x, pt.y);
+else ctx.lineTo(pt.x, pt.y + jit);
+}
+ctx.stroke();
+return;
+}
+if (tid === 8) {
+for (let i = 0; i < pts.length; i++) {
+const pt = pts.at(i), sz = 2 + (i / pts.length) * 5;
+ctx.fillStyle = i % 2 === 0 ? '#fff' : '#fe0';
+ctx.fillRect(pt.x - sz / 2, pt.y - sz / 2, sz, sz);
 }
 return;
 }
@@ -737,9 +954,15 @@ ctx.fillRect(Math.cos(ang) * (pulse + 2) - 2, Math.sin(ang) * (pulse + 2) - 2, 4
 iconFn(ctx);
 ctx.restore();
 };
-const startAd = () => {
+const startAd = (mode = 'coin') => {
 S.adT = 25.0;
+S.adMode = mode;
 S.adId = Math.floor(Math.random() * 3);
+};
+const triggerWheelSpin = () => {
+if (S.spinVel > 0) return;
+S.spinVel = 14 + Math.random() * 6;
+S.spinRes = '';
 };
 const lp = (now) => {
 requestAnimationFrame(lp);
@@ -747,6 +970,13 @@ const rawDt = Math.min(0.033, (now - S.lt) / 1000);
 S.lt = now;
 const dt = (S.paused || S.adT > 0) ? 0 : rawDt * (S.slwT > 0 ? 0.58 : 1);
 S.btns.length = 0;
+if (!sv.mute && S.adT <= 0 && !S.paused) {
+bgmTimer -= rawDt;
+if (bgmTimer <= 0) {
+bgmTimer = S.scr === 'play' && !S.go && !S.lc ? 0.19 : 0.32;
+playMusicStep(S.scr === 'play' && !S.go && !S.lc);
+}
+}
 x.save();
 if (S.shk > 0) {
 x.translate((Math.random() - 0.5) * S.shk * 2, (Math.random() - 0.5) * S.shk * 2);
@@ -770,38 +1000,39 @@ const elapsed = 25.0 - S.adT;
 const adProg = elapsed / 25.0;
 const scene = Math.min(2, Math.floor(elapsed / 8.34));
 const adCol = S.adId === 0 ? '#0fc' : S.adId === 1 ? '#f0a' : '#5f0';
+const rewTxt = S.adMode === 'spin' ? 'REWARD: +1 DAILY WHEEL SPIN' : 'REWARD: +10 COINS';
 x.fillStyle = '#0b0e1a'; x.fillRect(0, cY, W, gY - cY);
 x.strokeStyle = adCol; x.lineWidth = 2; x.strokeRect(110, cY + 14, W - 220, gY - cY - 28);
 x.fillStyle = adCol; x.fillRect(110, cY + 14, 132, 22);
 x.fillStyle = '#0a0b12'; x.font = 'bold 11px monospace'; x.fillText('SPONSORED AD #' + (S.adId + 1), 118, cY + 29);
 x.fillStyle = '#89a'; x.font = '11px monospace'; x.textAlign = 'right';
-x.fillText('CLIP ' + (scene + 1) + '/3 • REWARD: +10 COINS', W - 122, cY + 29);
+x.fillText('CLIP ' + (scene + 1) + '/3 • ' + rewTxt, W - 122, cY + 29);
 x.textAlign = 'center';
 if (S.adId === 0) {
 x.fillStyle = '#0fc'; x.font = 'bold 24px monospace';
-x.fillText(scene === 0 ? 'NEON DASH: 32 STAGES!' : scene === 1 ? 'SMOOTH CURVE -> EXTREME FINALE!' : 'UNLOCK DRAGON SCALE TRAILS!', W / 2, cY + 66);
+x.fillText(scene === 0 ? 'NEON DASH: 32 STAGES!' : scene === 1 ? 'DAILY SPINNER & QUESTS!' : 'UNLOCK CELESTIAL SCALES!', W / 2, cY + 66);
 x.fillStyle = '#fff'; x.font = '13px monospace';
-x.fillText(scene === 0 ? 'DODGE LASER SPIKES & MASTER 7 VEHICLE PORTALS!' : scene === 1 ? 'CONQUER ALL 32 LEVELS TO UNLOCK ENDLESS MODE!' : 'EQUIP OVERLORD & CELESTIAL PHOENIX IN THE SHOP!', W / 2, cY + 92);
+x.fillText(scene === 0 ? 'DODGE LASER SPIKES & MASTER 7 VEHICLE PORTALS!' : scene === 1 ? 'SPIN THE PRIZE WHEEL UP TO 4 TIMES PER DAY!' : 'EQUIP OMNI SERAPH & AETHER LEVIATHAN IN SHOP!', W / 2, cY + 92);
 for (let k = 0; k < 5; k++) {
 const sx = 240 + ((k * 110 - now * 0.28) % 480 + 480) % 480;
 x.fillStyle = '#f15'; x.beginPath(); x.moveTo(sx, gY - 26); x.lineTo(sx + 14, gY - 54); x.lineTo(sx + 28, gY - 26); x.fill();
 }
 x.save(); x.translate(W / 2 - 40, cY + 145 + Math.sin(now * 0.008) * 20);
-drawShape(x, 'ship', 34, '#0fc', 0, 7); x.restore();
+drawShape(x, 'ship', 34, '#0fc', 0, 11); x.restore();
 } else if (S.adId === 1) {
 x.fillStyle = '#f0a'; x.font = 'bold 24px monospace';
-x.fillText(scene === 0 ? 'COSMIC RACERS: TURBO CIRCUIT' : scene === 1 ? '4 DIFFICULTIES: EASY TO EXPERT!' : 'WIN UP TO +85 COINS PER RACE!', W / 2, cY + 66);
+x.fillText(scene === 0 ? 'COSMIC RACERS: TURBO CIRCUIT' : scene === 1 ? '4 DIFFICULTIES: EASY TO EXPERT!' : 'BEAT YOUR ENDLESS RECORD!', W / 2, cY + 66);
 x.fillStyle = '#fff'; x.font = '13px monospace';
-x.fillText(scene === 0 ? 'CHALLENGE BLAZE, VIPER & GHOST IN LIVE RACES!' : scene === 1 ? 'WARM UP ON EASY OR TEST YOUR REFLEXES ON EXPERT!' : 'CLIMB THE HARDCORE RACER GOAL TRACK FOR BONUS LOOT!', W / 2, cY + 92);
+x.fillText(scene === 0 ? 'CHALLENGE BLAZE, VIPER, GHOST & TITAN IN LIVE RACES!' : scene === 1 ? 'WARM UP ON EASY OR TEST YOUR REFLEXES ON EXPERT!' : 'WATCH LIVE STACKED RACE BARS ON THE TOP HUD!', W / 2, cY + 92);
 Array.of('#0fc', '#f15', '#5f0', '#0af').forEach((rc, idx) => {
 const rx = 250 + idx * 105 + Math.sin(now * 0.005 + idx) * 26;
 const jumpY = Math.max(0, Math.sin(now * 0.008 + idx * 1.7)) * 32;
 x.save(); x.translate(rx, gY - 46 - jumpY);
-drawFace(x, 28, rc, 12 + idx); x.restore();
+drawFace(x, 28, rc, 16 + idx); x.restore();
 });
 } else {
 x.fillStyle = '#5f0'; x.font = 'bold 24px monospace';
-x.fillText(scene === 0 ? 'CYBER GARAGE: POWER-UP LAB' : scene === 1 ? 'SHIELD, WARP & SLOW-MO TECH!' : '12 MULTI-STAGE GOAL TRACKS!', W / 2, cY + 66);
+x.fillText(scene === 0 ? 'CYBER GARAGE: POWER-UP LAB' : scene === 1 ? 'SHIELD, WARP & SLOW-MO TECH!' : '16 MULTI-STAGE GOAL TRACKS!', W / 2, cY + 66);
 x.fillStyle = '#fff'; x.font = '13px monospace';
 x.fillText(scene === 0 ? 'SMASH SPIKES WITH ENERGY SHIELDS & MAGNETS!' : scene === 1 ? 'TELEPORT PAST IMPOSSIBLE TRAPS IN A FLASH!' : 'LEVEL UP YOUR GOALS FOR HUGE COIN REWARDS!', W / 2, cY + 92);
 drawPickupOrb(x, W / 2 - 90, cY + 150, '#0fc', drawMagnetIcon, now);
@@ -811,9 +1042,86 @@ drawPickupOrb(x, W / 2 + 90, cY + 150, '#b4f', drawSlowIcon, now);
 x.fillStyle = '#222'; x.fillRect(140, gY - 56, W - 280, 10);
 x.fillStyle = adCol; x.fillRect(140, gY - 56, (W - 280) * adProg, 10);
 x.fillStyle = '#fe0'; x.font = 'bold 13px monospace';
-x.fillText('WATCHING VIDEO AD... +10 COINS IN ' + Math.ceil(S.adT) + 's', W / 2, gY - 26);
+x.fillText('WATCHING VIDEO AD... ' + rewTxt + ' IN ' + Math.ceil(S.adT) + 's', W / 2, gY - 26);
 x.textAlign = 'left';
-if (S.adT <= 0) { sv.c += 10; sv.totC = (sv.totC || 0) + 10; save(); sfx('coin'); }
+if (S.adT <= 0) {
+if (S.adMode === 'spin') {
+checkDailyReset();
+sv.dAdSpins = (sv.dAdSpins || 0) + 1;
+sv.dSpins = (sv.dSpins || 0) + 1;
+sv.totSpins = (sv.totSpins || 0) + 1;
+save();
+triggerWheelSpin();
+} else {
+sv.c += 10; sv.totC = (sv.totC || 0) + 10; save(); sfx('coin');
+}
+}
+x.restore(); return;
+}
+if (S.scr === 'daily') {
+checkDailyReset();
+if (S.spinVel > 0) {
+S.spinAng += S.spinVel * rawDt;
+S.spinVel = Math.max(0, S.spinVel - rawDt * 4.2);
+const seg = Math.floor(((S.spinAng % (Math.PI * 2)) / (Math.PI * 2)) * WHEEL.length);
+if (seg !== S.spinLastSeg) { S.spinLastSeg = seg; sfx('tick'); }
+if (S.spinVel === 0) {
+const norm = ((Math.PI * 1.5 - S.spinAng) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+const winIdx = Math.floor((norm / (Math.PI * 2)) * WHEEL.length) % WHEEL.length;
+const prize = WHEEL.at(winIdx);
+prize.fn(sv); save(); sfx('win');
+S.spinRes = 'WON: ' + prize.n + '!';
+}
+}
+x.fillStyle = '#fff'; x.font = 'bold 14px monospace';
+x.fillText('DAILY SPINNER & QUESTS | SPINS TODAY: ' + sv.dSpins + '/4 | COINS: ' + sv.c, 16, 27);
+btn(W - 110, 8, 94, 28, 'BACK', '#f15', () => { if (S.spinVel <= 0) S.scr = 'menu'; });
+const cx = 205, cy = 186, rad = 104;
+const slice = (Math.PI * 2) / WHEEL.length;
+for (let i = 0; i < WHEEL.length; i++) {
+const a0 = S.spinAng + i * slice, a1 = a0 + slice;
+x.fillStyle = i % 2 === 0 ? '#181e36' : '#101424';
+x.beginPath(); x.moveTo(cx, cy); x.arc(cx, cy, rad, a0, a1); x.closePath(); x.fill();
+x.strokeStyle = WHEEL.at(i).col; x.lineWidth = 2; x.stroke();
+x.save(); x.translate(cx, cy); x.rotate(a0 + slice / 2);
+x.fillStyle = WHEEL.at(i).col; x.font = 'bold 10px monospace'; x.textAlign = 'right';
+x.fillText(WHEEL.at(i).n, rad - 10, 4);
+x.restore();
+}
+x.fillStyle = '#fe0'; x.beginPath(); x.moveTo(cx - 10, cy - rad - 10); x.lineTo(cx + 10, cy - rad - 10); x.lineTo(cx, cy - rad + 8); x.closePath(); x.fill();
+x.fillStyle = '#0a0b12'; x.beginPath(); x.arc(cx, cy, 18, 0, 7); x.fill();
+x.strokeStyle = '#fff'; x.stroke();
+if (S.spinRes) {
+x.fillStyle = '#fe0'; x.font = 'bold 14px monospace'; x.textAlign = 'center';
+x.fillText(S.spinRes, cx, cy + rad + 22); x.textAlign = 'left';
+}
+if (sv.dSpins === 0) {
+btn(85, gY - 38, 240, 32, 'FREE DAILY SPIN!', '#5f0', () => {
+if (S.spinVel <= 0) { sv.dSpins = 1; sv.totSpins = (sv.totSpins || 0) + 1; save(); triggerWheelSpin(); }
+});
+} else if (sv.dSpins < 4) {
+btn(65, gY - 38, 280, 32, 'WATCH AD TO SPIN (' + (4 - sv.dSpins) + ' LEFT)', '#0fc', () => {
+if (S.spinVel <= 0) startAd('spin');
+});
+} else {
+btn(85, gY - 38, 240, 32, 'MAX 4 SPINS USED TODAY', '#456', () => {});
+}
+x.fillStyle = '#0fc'; x.font = 'bold 15px monospace';
+x.fillText('DAILY QUESTS (RESETS EVERY DAY)', 410, cY + 24);
+DAILY_QUESTS.forEach((dq, i) => {
+const claimed = sv.dClaim.includes(dq.id), curVal = dq.val(sv), ready = !claimed && curVal >= dq.t;
+const by = cY + 36 + i * 74;
+x.fillStyle = '#15192b'; x.fillRect(410, by, W - 434, 62);
+x.strokeStyle = claimed ? '#5f0' : ready ? '#fe0' : '#345'; x.lineWidth = 2; x.strokeRect(410, by, W - 434, 62);
+x.fillStyle = claimed ? '#5f0' : ready ? '#fe0' : '#fff'; x.font = 'bold 13px monospace';
+x.fillText(dq.n + ' (+' + dq.r + ' COINS)', 424, by + 22);
+x.fillStyle = '#9ab'; x.font = '12px monospace';
+x.fillText(dq.d + ' (' + Math.min(curVal, dq.t) + '/' + dq.t + ')', 424, by + 44);
+btn(W - 164, by + 13, 128, 36, claimed ? 'CLAIMED' : ready ? 'CLAIM +' + dq.r : 'LOCKED',
+claimed ? '#5f0' : ready ? '#fe0' : '#456', () => {
+if (ready) { sv.dClaim.push(dq.id); sv.c += dq.r; sv.totC = (sv.totC || 0) + dq.r; sv.totDaily = (sv.totDaily || 0) + 1; save(); sfx('win'); }
+});
+});
 x.restore(); return;
 }
 if (S.scr === 'goals') {
@@ -844,7 +1152,7 @@ btn(W - 190, by + 9, 150, 36, maxed ? 'ALL DONE' : ready ? 'CLAIM +' + curStg.r 
 maxed ? '#5f0' : ready ? '#fe0' : '#456', () => {
 if (ready) {
 Reflect.set(sv.gLvl, gl.id, stgIdx + 1);
-sv.c += curStg.r; sv.totC = (sv.totC || 0) + curStg.r; save(); sfx('coin');
+sv.c += curStg.r; sv.totC = (sv.totC || 0) + curStg.r; save(); sfx('win');
 }
 });
 });
@@ -875,33 +1183,34 @@ x.fillStyle = '#0fc'; x.font = 'bold 12px monospace';
 x.fillText('TIP: Beat all 32 Campaign Levels to advance straight into Endless Mode!', 42, cY + 224);
 } else {
 x.fillStyle = '#f0a'; x.font = 'bold 15px monospace';
-x.fillText('3. SHOP UPGRADES & IN-RUN POWER-UPS', 42, cY + 34);
+x.fillText('3. DAILY SPINNER, QUESTS & POWER-UPS', 42, cY + 34);
 x.fillStyle = '#dce'; x.font = '12px monospace';
-x.fillText('• COIN MAGNET (20c): Auto-activates at start of run to pull coins toward you for 10s.', 42, cY + 54);
-x.fillText('• ENERGY SHIELD (30c): Auto-activates to absorb 1 fatal spike or wall crash per run.', 42, cY + 72);
-x.fillText('• SLOW-MO (25c): Tap SLOW (or Q/1) during a run to slow speed by 40% for 6 seconds.', 42, cY + 90);
-x.fillText('• PHASE TELEPORTER (35c): Tap WARP (or E/2) to blink forward & vaporize obstacles.', 42, cY + 108);
-x.fillText('• MODE SHIFTER (30c): Tap SHIFT (or R/3) to swap your current vehicle mode mid-run.', 42, cY + 126);
+x.fillText('• DAILY WHEEL: Get 1 free spin every day + up to 3 ad spins (max 4 spins/day)!', 42, cY + 54);
+x.fillText('• DAILY QUESTS: Complete 3 daily challenges for quick coin boosts.', 42, cY + 72);
+x.fillText('• SLOW-MO (Q/1), WARP (E/2) & SHIFT (R/3): Tap bottom buttons during any run.', 42, cY + 90);
 x.fillStyle = '#5f0'; x.font = 'bold 15px monospace';
-x.fillText('4. RACE DIFFICULTIES & 12 MULTI-STAGE GOALS', 42, cY + 156);
+x.fillText('4. RACE DIFFICULTIES & 16 MULTI-STAGE GOALS', 42, cY + 126);
 x.fillStyle = '#dce'; x.font = '12px monospace';
-x.fillText('• RACE DIFFICULTY: Tap RACE in menu to pick EASY (+20c), MED (+35c), HARD (+55c), EXPERT (+85c).', 42, cY + 176);
-x.fillText('• GOALS: Claim a stage reward and that goal levels up to a tougher target!', 42, cY + 194);
-x.fillText('• PRACTICE MODE: Drops green checkpoints automatically so you can learn hard parts.', 42, cY + 212);
+x.fillText('• RACE DIFFICULTY: Tap RACE in menu to pick EASY (+20c), MED (+35c), HARD (+55c), EXPERT (+85c).', 42, cY + 146);
+x.fillText('• ENDLESS RACE BAR: In Endless Race Mode, the bar tracks everyone against your Record!', 42, cY + 164);
+x.fillText('• GOALS: 16 multi-stage achievement tracks with up to 6 tiers each!', 42, cY + 182);
 }
 x.restore(); return;
 }
 if (S.scr === 'menu') {
+checkDailyReset();
 const claimable = GOALS.filter(gl => {
 const idx = Reflect.get(sv.gLvl, gl.id) || 0;
 return idx < gl.st.length && gl.val(sv) >= gl.st.at(idx).t;
 }).length;
+const dailyReady = (sv.dSpins === 0 ? 1 : 0) + DAILY_QUESTS.filter(dq => !sv.dClaim.includes(dq.id) && dq.val(sv) >= dq.t).length;
 const df = RDIFFS.at(S.raceDiff);
 x.fillStyle = '#fff'; x.font = 'bold 14px monospace';
 x.fillText('COINS: ' + sv.c + ' | BEST: ' + Math.floor(sv.best) + 'm', 16, 27);
-btn(W - 552, 8, 112, 28, claimable > 0 ? 'GOALS (' + claimable + '!)' : 'GOALS', claimable > 0 ? '#fe0' : '#5f0', () => { S.goalPg = 0; S.scr = 'goals'; });
-btn(W - 432, 8, 120, 28, 'HOW TO PLAY', '#0fc', () => { S.helpPg = 0; S.scr = 'help'; });
-btn(W - 304, 8, 178, 28, 'RACE: ' + df.n + (S.raceDiff > 0 ? ' (+' + df.rew + 'c)' : ''), df.col, () => { S.raceDiff = (S.raceDiff + 1) % RDIFFS.length; });
+btn(W - 674, 8, 126, 28, dailyReady > 0 ? 'DAILY (' + dailyReady + '!)' : 'DAILY & SPIN', dailyReady > 0 ? '#fe0' : '#0af', () => { S.scr = 'daily'; });
+btn(W - 540, 8, 110, 28, claimable > 0 ? 'GOALS (' + claimable + '!)' : 'GOALS', claimable > 0 ? '#fe0' : '#5f0', () => { S.goalPg = 0; S.scr = 'goals'; });
+btn(W - 422, 8, 108, 28, 'HOW TO PLAY', '#0fc', () => { S.helpPg = 0; S.scr = 'help'; });
+btn(W - 306, 8, 180, 28, 'RACE: ' + df.n + (S.raceDiff > 0 ? ' (+' + df.rew + 'c)' : ''), df.col, () => { S.raceDiff = (S.raceDiff + 1) % RDIFFS.length; });
 btn(W - 118, 8, 102, 28, sv.mute ? 'SOUND: OFF' : 'SOUND: ON', sv.mute ? '#f15' : '#0fc', () => { sv.mute = !sv.mute; save(); });
 x.fillStyle = '#0fc'; x.font = 'bold 28px monospace'; x.textAlign = 'center';
 x.fillText('NEON DASH', W / 2, 74);
@@ -919,13 +1228,13 @@ btn(184, 244, 176, 50, 'ENDLESS MODE', '#fe0', () => goL(END_IDX), 'BEST: ' + Ma
 btn(370, 244, 376, 50, 'SHOP & UPGRADES', '#f0a', () => { S.shopPg = 0; S.scr = 'shop'; },
 'Mag:' + (sv.magCnt||0) + ' Shd:' + (sv.shdCnt||0) + ' Slw:' + (sv.slwCnt||0) + ' Wrp:' + (sv.telCnt||0) + ' Shf:' + (sv.shfCnt||0),
 ctx => drawFace(ctx, 24, COLS.at(sv.sc).v || '#0fc', sv.sf));
-btn(756, 244, 180, 50, '+10 FREE COINS', '#0fc', startAd, '25s Promo Ad');
+btn(756, 244, 180, 50, '+10 FREE COINS', '#0fc', () => startAd('coin'), '25s Promo Ad');
 x.restore(); return;
 }
 if (S.scr === 'shop') {
 x.fillStyle = '#fff'; x.font = 'bold 14px monospace';
 x.fillText('SHOP | COINS: ' + sv.c, 16, 27);
-btn(W - 268, 8, 146, 28, '+10 COINS (AD)', '#0fc', startAd);
+btn(W - 268, 8, 146, 28, '+10 COINS (AD)', '#0fc', () => startAd('coin'));
 btn(W - 112, 8, 96, 28, 'BACK', '#f15', () => { S.scr = 'menu'; });
 Array.of('UPGRADES', 'FACES & LORE', 'VEHICLES', 'COLORS', 'SCALES & TRAILS').forEach((tb, i) => {
 btn(24 + i * 184, 54, 174, 30, tb, S.shopTab === i ? '#0fc' : '#456', () => { S.shopTab = i; S.shopPg = 0; });
@@ -946,6 +1255,7 @@ if (cnt < 5 && sv.c >= u.at(2)) { sv.c -= u.at(2); Reflect.set(sv, u.at(1), cnt 
 }, cnt >= 5 ? 'MAX OWNED' : u.at(2) + ' COINS — ' + u.at(4), u.at(5));
 });
 } else if (S.shopTab === 1) {
+const maxFpg = Math.ceil(FACES.length / 8);
 const pageFaces = FACES.slice(S.shopPg * 8, S.shopPg * 8 + 8);
 pageFaces.forEach((fc, i) => {
 const own = sv.uf.includes(fc.id), eq = sv.sf === fc.id;
@@ -954,15 +1264,18 @@ if (own) { sv.sf = fc.id; save(); }
 else if (sv.c >= fc.p) { sv.c -= fc.p; sv.uf.push(fc.id); sv.sf = fc.id; save(); sfx('coin'); }
 }, eq ? 'EQUIPPED' : own ? 'EQUIP' : fc.p + ' COINS', ctx => drawFace(ctx, 24, col, fc.id));
 });
-btn(W / 2 - 110, 260, 220, 34, S.shopPg === 0 ? 'LORE SKINS (PAGE 2) >' : '< CLASSIC FACES (PAGE 1)', '#f0a', () => { S.shopPg = S.shopPg === 0 ? 1 : 0; });
+btn(W / 2 - 120, 260, 240, 34, 'FACES PAGE ' + (S.shopPg + 1) + '/' + maxFpg + ' (NEXT >)', '#f0a', () => { S.shopPg = (S.shopPg + 1) % maxFpg; });
 } else if (S.shopTab === 2) {
-VEHICLES.forEach((vh, i) => {
+const maxVpg = Math.ceil(VEHICLES.length / 8);
+const pageVeh = VEHICLES.slice(S.shopPg * 8, S.shopPg * 8 + 8);
+pageVeh.forEach((vh, i) => {
 const own = sv.uv.includes(vh.id), eq = sv.svh === vh.id;
-btn(30 + (i % 4) * 228, 108 + Math.floor(i / 4) * 86, 216, 68, vh.n, eq ? '#0fc' : '#f0a', () => {
+btn(30 + (i % 4) * 228, 102 + Math.floor(i / 4) * 74, 216, 62, vh.n, eq ? '#0fc' : '#f0a', () => {
 if (own) { sv.svh = vh.id; save(); }
 else if (sv.c >= vh.p) { sv.c -= vh.p; sv.uv.push(vh.id); sv.svh = vh.id; save(); sfx('coin'); }
 }, eq ? 'EQUIPPED' : own ? 'EQUIP' : vh.p + ' COINS', ctx => drawShape(ctx, 'ship', 28, col, 0, vh.id));
 });
+btn(W / 2 - 120, 260, 240, 34, 'VEHICLES PAGE ' + (S.shopPg + 1) + '/' + maxVpg + ' (NEXT >)', '#0fc', () => { S.shopPg = (S.shopPg + 1) % maxVpg; });
 } else if (S.shopTab === 3) {
 COLS.forEach((cl, i) => {
 const own = sv.uc.includes(cl.id), eq = sv.sc === cl.id;
@@ -972,9 +1285,11 @@ else if (sv.c >= cl.p) { sv.c -= cl.p; sv.uc.push(cl.id); sv.sc = cl.id; save();
 }, eq ? 'EQUIPPED' : own ? 'EQUIP' : cl.p + ' COINS', ctx => drawFace(ctx, 24, cl.v || '#0fc', sv.sf));
 });
 } else {
-TRLS.forEach((tr, i) => {
+const maxTpg = Math.ceil(TRLS.length / 8);
+const pageTrl = TRLS.slice(S.shopPg * 8, S.shopPg * 8 + 8);
+pageTrl.forEach((tr, i) => {
 const own = sv.ut.includes(tr.id), eq = sv.st === tr.id;
-btn(30 + (i % 4) * 228, 108 + Math.floor(i / 4) * 86, 216, 68, tr.n, eq ? '#0fc' : tr.id >= 4 ? '#5f0' : '#fe0', () => {
+btn(30 + (i % 4) * 228, 102 + Math.floor(i / 4) * 74, 216, 62, tr.n, eq ? '#0fc' : tr.id >= 4 ? '#5f0' : '#fe0', () => {
 if (own) { sv.st = tr.id; save(); }
 else if (sv.c >= tr.p) { sv.c -= tr.p; sv.ut.push(tr.id); sv.st = tr.id; save(); sfx('coin'); }
 }, eq ? 'EQUIPPED' : own ? 'EQUIP' : tr.p + ' COINS', ctx => {
@@ -982,6 +1297,7 @@ const demo = Array.of({ x: -12, y: 6, h: 0 }, { x: -4, y: -2, h: 90 }, { x: 4, y
 drawTrail(ctx, demo, tr.id, col, now);
 });
 });
+btn(W / 2 - 120, 260, 240, 34, 'TRAILS PAGE ' + (S.shopPg + 1) + '/' + maxTpg + ' (NEXT >)', '#5f0', () => { S.shopPg = (S.shopPg + 1) % maxTpg; });
 }
 x.restore(); return;
 }
@@ -1077,9 +1393,12 @@ if (S.raceDiff > 0 && rank === 1 && !S.prac) {
 const rw = RDIFFS.at(S.raceDiff).rew;
 S.rc += rw; sv.c += rw; sv.totC = (sv.totC || 0) + rw;
 sv.wins = (sv.wins || 0) + 1;
+checkDailyReset(); sv.dWins = (sv.dWins || 0) + 1;
 if (S.raceDiff >= 3) sv.hWins = (sv.hWins || 0) + 1;
+if (S.raceDiff === 4) sv.expWins = (sv.expWins || 0) + 1;
 save();
 }
+sfx('win');
 bm(p.x + 16, p.y + 16, pCol, 24);
 }
 if (S.prac && p.gr && !S.paused) {
@@ -1087,14 +1406,14 @@ S.cpT += dt;
 if (S.cpT >= 2.2) { S.cpT = 0; S.cps.push({ dist: S.dist, st: S.st, m: S.m, g: S.g, spdMult: S.spdMult, y: p.y }); }
 }
 if (S.m === 'cube') {
-if ((S.sp || S.buf > 0) && p.gr) { p.dy = -800 * S.g; p.gr = 0; S.buf = 0; sv.jumps = (sv.jumps || 0) + 1; sfx('jump'); }
+if ((S.sp || S.buf > 0) && p.gr) { p.dy = -800 * S.g; p.gr = 0; S.buf = 0; addJumpStat(); sfx('jump'); }
 p.dy += 4500 * S.g * dt; p.y += p.dy * dt;
 if (S.g === 1 && p.y + G >= gY) { p.y = gY - G; p.dy = 0; p.gr = 1; p.r = 0; }
 else if (S.g === -1 && p.y <= cY) { p.y = cY; p.dy = 0; p.gr = 1; p.r = 0; }
 else p.r += 540 * S.g * dt;
 if ((S.g === 1 && p.y <= cY) || (S.g === -1 && p.y + G >= gY)) { S.go = 1; S.shk = 8; sfx('crash'); bm(p.x + 16, p.y + 16, pCol, 16); }
 } else if (S.m === 'robot') {
-if ((S.sp || S.buf > 0) && p.gr) { p.dy = -560 * S.g; p.gr = 0; S.buf = 0; S.rob = 0.24; sv.jumps = (sv.jumps || 0) + 1; sfx('jump'); }
+if ((S.sp || S.buf > 0) && p.gr) { p.dy = -560 * S.g; p.gr = 0; S.buf = 0; S.rob = 0.24; addJumpStat(); sfx('jump'); }
 if (S.sp && S.rob > 0) { p.dy -= 2450 * S.g * dt; S.rob -= dt; }
 p.dy += 4200 * S.g * dt; p.y += p.dy * dt; p.r = 0;
 if (S.g === 1 && p.y + G >= gY) { p.y = gY - G; p.dy = 0; p.gr = 1; }
@@ -1164,19 +1483,19 @@ x.fillText(e.t === 'sp' ? (e.v > 1 ? 'FAST' : '1X') : e.t === 'g' ? 'GRAV' : e.m
 }
 const pad = (e.t === 'c' || e.t === 'mg2' || e.t === 'shd2' || e.t === 'slw2' || e.t === 'j' || e.t === 'o') ? 0 : 9;
 if (!S.paused && p.x + pad < e.x + e.w - pad && p.x + G - pad > e.x + pad && p.y + pad < e.y + e.h - pad && p.y + G - pad > e.y + pad) {
-if (e.t === 'c' && !e.u) { e.u = 1; if (!S.prac) { S.rc++; sv.c++; sv.totC = (sv.totC || 0) + 1; save(); } sfx('coin'); bm(e.x + 12, e.y + 12, '#ffb700', 8); }
+if (e.t === 'c' && !e.u) { e.u = 1; if (!S.prac) { S.rc++; sv.c++; sv.totC = (sv.totC || 0) + 1; checkDailyReset(); sv.dCoins = (sv.dCoins || 0) + 1; save(); } sfx('coin'); bm(e.x + 12, e.y + 12, '#ffb700', 8); }
 else if (e.t === 'mg2' && !e.u) { e.u = 1; S.mag = 9; sfx('portal'); bm(e.x + 12, e.y + 12, '#0fc', 16); }
 else if (e.t === 'shd2' && !e.u) { e.u = 1; S.shd = 1; sfx('portal'); bm(e.x + 12, e.y + 12, '#0af', 16); }
 else if (e.t === 'slw2' && !e.u) { e.u = 1; S.slwT = 5; sfx('portal'); bm(e.x + 12, e.y + 12, '#b4f', 16); }
 else if (e.t === 'j') { p.dy = -1020 * S.g; p.gr = 0; S.shk = 3; sfx('orb'); bm(e.x + 14, e.y + 5, '#fe0', 8); }
-else if (e.t === 'p' && !e.u) { e.u = 1; S.m = e.m; S.g = 1; sfx('portal'); bm(p.x + 16, p.y + 16, pCol, 8); }
+else if (e.t === 'p' && !e.u) { e.u = 1; S.m = e.m; S.g = 1; sv.portals = (sv.portals || 0) + 1; save(); sfx('portal'); bm(p.x + 16, p.y + 16, pCol, 8); }
 else if (e.t === 'sp' && !e.u) { e.u = 1; S.spdMult = e.v; sfx('portal'); bm(p.x + 16, p.y + 16, '#fe0', 8); }
-else if (e.t === 'g' && !e.u) { e.u = 1; S.g *= -1; p.dy = 0; sfx('portal'); bm(p.x + 16, p.y + 16, '#0af', 8); }
-else if (e.t === 'o' && (S.buf > 0 || S.sp) && !e.u) { e.u = 1; S.buf = 0; p.dy = -800 * S.g; p.gr = 0; sv.jumps = (sv.jumps || 0) + 1; if (S.m === 'cube') p.r = 0; sfx('orb'); bm(e.x + 14, e.y + 14, '#fe0', 8); }
+else if (e.t === 'g' && !e.u) { e.u = 1; S.g *= -1; p.dy = 0; sv.portals = (sv.portals || 0) + 1; save(); sfx('portal'); bm(p.x + 16, p.y + 16, '#0af', 8); }
+else if (e.t === 'o' && (S.buf > 0 || S.sp) && !e.u) { e.u = 1; S.buf = 0; p.dy = -800 * S.g; p.gr = 0; addJumpStat(); if (S.m === 'cube') p.r = 0; sfx('orb'); bm(e.x + 14, e.y + 14, '#fe0', 8); }
 else if (e.t === 'b' && S.m !== 'wave' && S.g === 1 && p.y + G - p.dy * dt <= e.y + 24) { p.y = e.y - G; p.dy = 0; p.gr = 1; if (S.m === 'cube') p.r = 0; }
 else if (e.t === 'b' && S.m !== 'wave' && S.g === -1 && p.y - p.dy * dt >= e.y + e.h - 24) { p.y = e.y + e.h; p.dy = 0; p.gr = 1; if (S.m === 'cube') p.r = 0; }
 else if (e.t === 's' || e.t === 'b') {
-if (S.shd > 0) { S.shd = 0; S.E.splice(i, 1); S.shk = 6; sfx('portal'); bm(p.x + 16, p.y + 16, '#0af', 18); }
+if (S.shd > 0) { S.shd = 0; S.E.splice(i, 1); S.shk = 6; sfx('shield'); bm(p.x + 16, p.y + 16, '#0af', 18); }
 else { S.go = 1; S.shk = 8; sfx('crash'); bm(p.x + 16, p.y + 16, pCol, 16); }
 }
 }
@@ -1224,22 +1543,42 @@ const q = S.P.at(i); q.x += q.vx * dt; q.y += q.vy * dt;
 x.fillStyle = q.c; x.fillRect(q.x, q.y, 4, 4);
 if ((q.l -= dt) <= 0) S.P.splice(i, 1);
 }
-if (!l.end || S.raceDiff > 0) {
+if (S.raceDiff > 0) {
+const barX = W / 2 - 115, barY = 7, barW = 230, barH = 22;
+const targetSpan = l.end ? Math.max(250, Math.floor(sv.best || 250)) : l.l;
+x.fillStyle = '#05060a'; x.fillRect(barX, barY, barW, barH);
+x.strokeStyle = '#fff'; x.lineWidth = 2; x.strokeRect(barX, barY, barW, barH);
+const lanes = Array.of(
+{ c: S.racers.at(0) ? S.racers.at(0).c : '#5f0', d: S.racers.at(0) ? S.racers.at(0).dist : 0 },
+{ c: '#fe0', d: S.dist },
+{ c: S.racers.at(1) ? S.racers.at(1).c : '#f15', d: S.racers.at(1) ? S.racers.at(1).dist : 0 },
+{ c: S.racers.at(2) ? S.racers.at(2).c : '#0af', d: S.racers.at(2) ? S.racers.at(2).dist : 0 },
+{ c: S.racers.at(3) ? S.racers.at(3).c : '#0fc', d: S.racers.at(3) ? S.racers.at(3).dist : 0 }
+);
+const laneH = (barH - 4) / 5;
+lanes.forEach((ln, idx) => {
+const ratio = Math.max(0.02, Math.min(1, ln.d / targetSpan));
+x.fillStyle = ln.c;
+x.fillRect(barX + 2, barY + 2 + idx * laneH, (barW - 4) * ratio, laneH);
+});
+const youRatio = Math.max(0, Math.min(1, S.dist / targetSpan));
+const youX = barX + 2 + (barW - 4) * youRatio;
+x.fillStyle = '#fff';
+x.fillRect(youX - 1.5, barY - 1, 3, barH + 2);
+x.font = 'bold 10px monospace'; x.textAlign = 'center';
+x.fillText('YOU', youX, barY + barH + 10);
+if (l.end) {
+x.fillStyle = '#fe0'; x.textAlign = 'left';
+x.fillText(Math.floor(S.dist) + 'm / ' + targetSpan + 'm REC', barX + barW + 6, 22);
+}
+x.textAlign = 'left';
+} else if (!l.end) {
 const barX = W / 2 - 90, barW = 180;
 x.fillStyle = '#222'; x.fillRect(barX, 14, barW, 12);
-if (!l.end) { x.fillStyle = S.prac ? '#5f0' : l.c; x.fillRect(barX, 14, 1.8 * pc, 12); }
-if (S.raceDiff > 0) {
-const span = l.end ? Math.max(400, S.dist + 120) : l.l;
-for (const rc of S.racers) {
-const rp = Math.max(0, Math.min(1, rc.dist / span));
-x.fillStyle = rc.c; x.fillRect(barX + rp * (barW - 6), 12, 6, 16);
-}
-const pp = Math.max(0, Math.min(1, S.dist / span));
-x.fillStyle = '#fff'; x.fillRect(barX + pp * (barW - 6), 11, 6, 18);
-}
+x.fillStyle = S.prac ? '#5f0' : l.c; x.fillRect(barX, 14, 1.8 * pc, 12);
 }
 x.fillStyle = '#fff'; x.font = 'bold 12px monospace';
-const posTxt = S.raceDiff > 0 ? ' | POS ' + rank + '/4' : '';
+const posTxt = S.raceDiff > 0 ? ' | POS ' + rank + '/5' : '';
 x.fillText((l.end ? '' : 'LVL ') + l.n + ' | ' + (l.end ? Math.floor(S.dist) + 'm' : pc + '%') + posTxt + ' | COINS: ' + sv.c, 14, 25);
 if (!l.end) btn(W - 245, 8, 88, 28, S.prac ? 'PRAC: ON' : 'PRACTICE', S.prac ? '#5f0' : '#456', () => { S.prac = !S.prac; S.cps.length = 0; });
 btn(W - 148, 8, 86, 28, 'MENU', l.c, () => { S.paused = 0; S.scr = 'menu'; });
